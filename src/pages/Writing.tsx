@@ -1511,31 +1511,19 @@ const Writing = () => {
                 <div className={`transition-all duration-1000 delay-500 ${
                   visibleSections.has('how') ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-20'
                 }`}>
-                  {/* Zen scroll / meditation card - softer background */}
-                  <div className="relative">
-                    <div className={`text-center ${isWidescreen ? 'p-6' : 'p-8'}`} style={{
-                      background: 'linear-gradient(180deg, rgba(250, 250, 249, 0.75) 0%, rgba(245, 245, 244, 0.8) 100%)',
-                      boxShadow: '0 10px 40px rgba(0,0,0,0.15)',
-                      borderTop: '3px solid rgba(120, 113, 108, 0.6)',
-                      borderBottom: '3px solid rgba(120, 113, 108, 0.6)'
-                    }}>
-                      <h2 className={`font-light mb-4 text-stone-700 tracking-widest ${isWidescreen ? 'text-5xl' : 'text-6xl'}`} style={{ fontFamily: 'Palatino, Georgia, serif' }}>
-                        HOW
-                      </h2>
-                      <p className={`leading-loose text-stone-600 max-w-md mx-auto mb-4 italic ${isWidescreen ? 'text-sm' : 'text-base max-sm:text-sm'}`} style={{ fontFamily: 'Georgia, serif' }}>
-                        This is how.
-                      </p>
-                      <p className={`leading-loose text-stone-600 max-w-md mx-auto mb-4 ${isWidescreen ? 'text-sm' : 'text-base max-sm:text-sm'}`} style={{ fontFamily: 'Georgia, serif' }}>
-                        With this realisation monk-shoemaker Shen Sho-Bi awakens from his trance of forty cycles, renounces the water-school of Luau and sets out on a journey to know the world.
-                      </p>
-                      <p className={`leading-loose text-stone-600 max-w-md mx-auto mb-4 ${isWidescreen ? 'text-sm' : 'text-base max-sm:text-sm'}`} style={{ fontFamily: 'Georgia, serif' }}>
-                        Part journal, part travelogue and part freeform reflection, here is the record of the wandering of the heretic Sho-Bi, which takes him from bandits and courtesans to <em>kō</em> matches with emperors, thought-contests with the great sages—including an enlightened rock that has been the subject of pilgrimage for more than a thousand years—and an audience with the gods themselves.
-                      </p>
-                      <p className={`leading-loose text-stone-600 max-w-md mx-auto ${isWidescreen ? 'text-sm' : 'text-base max-sm:text-sm'}`} style={{ fontFamily: 'Georgia, serif' }}>
-                        Yet the greatest dialogue of all takes place between places, in Sho-Bi's conversations with the grass, leaves, rivers, and wind, with the world and the knowing of it.
-                      </p>
-                    </div>
-                  </div>
+                  <MagazineBlurb
+                    title="HOW"
+                    variant="moss"
+                    compact
+                    quote="This is how."
+                    paragraphs={[
+                      'With this realisation monk-shoemaker Shen Sho-Bi awakens from his trance of forty cycles, renounces the water-school of Luau and sets out on a journey to know the world.',
+                      <>Part journal, part travelogue and part freeform reflection, here is the record of the wandering of the heretic Sho-Bi, which takes him from bandits and courtesans to <em>kō</em> matches with emperors, thought-contests with the great sages—including an enlightened rock that has been the subject of pilgrimage for more than a thousand years—and an audience with the gods themselves.</>,
+                      "Yet the greatest dialogue of all takes place between places, in Sho-Bi's conversations with the grass, leaves, rivers, and wind, with the world and the knowing of it."
+                    ]}
+                    isVisible={visibleSections.has('how')}
+                    isWidescreen={isWidescreen}
+                  />
                 </div>
               </div>
             </div>

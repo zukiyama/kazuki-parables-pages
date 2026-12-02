@@ -3,7 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { FloatingQuote } from '@/components/FloatingQuote';
 
 type Tone = 'kaiju' | 'frost' | 'dark' | 'zen' | 'magazine';
-type Palette = 'dusk' | 'outback' | 'summer' | 'noir';
+type Palette = 'dusk' | 'outback' | 'summer' | 'noir' | 'moss';
 
 interface PhoneBook {
   id: string;
@@ -147,7 +147,7 @@ export function WritingPhoneBooks({ covers }: { covers: Record<string, string> }
       'A secret cabal of plumbers employed in an age old scheme that has evolved in the wastes beneath the city.',
       'And through it all, one long summer, from which nothing ever seems to emerge...'
     ] },
-    { id: 'how', title: 'HOW', cover: covers.how, intro: 'This\nis', tone: 'zen', paragraphs: [
+    { id: 'how', title: 'HOW', cover: covers.how, quote: 'This is how.', tone: 'magazine', palette: 'moss', paragraphs: [
       'With this realisation monk-shoemaker Shen Sho-Bi awakens from his trance of forty cycles, renounces the water-school of Luau and sets out on a journey to know the world.',
       'Part journal, part travelogue and part freeform reflection, here is the record of the wandering of the heretic Sho-Bi, which takes him from bandits and courtesans to kō matches with emperors, thought-contests with the great sages—and an audience with the gods themselves.',
       "Yet the greatest dialogue of all takes place between places, in Sho-Bi's conversations with the grass, leaves, rivers, and wind, with the world and the knowing of it."

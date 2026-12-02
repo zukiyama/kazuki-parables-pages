@@ -1,7 +1,7 @@
 import React from 'react';
 
 /** Colour palettes tuned to each book's background; 'default' is AMYA's plain white. */
-export type BlurbPalette = 'default' | 'dusk' | 'outback' | 'summer' | 'noir';
+export type BlurbPalette = 'default' | 'dusk' | 'outback' | 'summer' | 'noir' | 'moss';
 
 interface MagazineBlurbProps {
   title: string;
