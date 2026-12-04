@@ -36,8 +36,8 @@ describe("KazukiLabs in-game quit", () => {
     expect(isArcadeQuitMessage(event, origin, gameWindow)).toBe(true);
   });
 
-  test("Comet Cup's Quit signal closes the cabinet", () => {
-    expect(isArcadeQuitMessage({ ...event, data: { source: "comet-cup", type: "quit" } }, origin, gameWindow)).toBe(true);
+  test("Ultra Ball's Quit signal closes the cabinet", () => {
+    expect(isArcadeQuitMessage({ ...event, data: { source: "ultra-ball", type: "quit" } }, origin, gameWindow)).toBe(true);
   });
 
   test("messages from another origin or window cannot close the game", () => {
@@ -47,7 +47,7 @@ describe("KazukiLabs in-game quit", () => {
   });
 
   test("other messages and malformed data do not close the game", () => {
-    for (const data of [null, "quit", {}, { source: "another-game", type: "quit" }, { source: "kazuki-and-kizuki", type: "ready" }]) {
+    for (const data of [null, "quit", {}, { source: "comet-cup", type: "quit" }, { source: "another-game", type: "quit" }, { source: "kazuki-and-kizuki", type: "ready" }]) {
       expect(isArcadeQuitMessage({ ...event, data }, origin, gameWindow)).toBe(false);
     }
   });

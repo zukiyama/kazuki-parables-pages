@@ -24,9 +24,9 @@ const games: Game[] = [
     orientation: "portrait",
   },
   {
-    title: "COMET CUP",
+    title: "ULTRA BALL",
     tagline: "GALACTIC CARD SPORT",
-    url: `${import.meta.env.BASE_URL}labs/comet-cup.html`,
+    url: `${import.meta.env.BASE_URL}labs/ultra-ball.html`,
     art: "comet",
     orientation: "portrait",
   },
