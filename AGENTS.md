@@ -16,3 +16,5 @@
 - Widescreen desktop keeps the page scrollbar shown (html overflow-y: scroll) only while a dialog scroll-lock is active, so dialog scroll-locks never shift the page.
 - Comics title glyphs animate without per-letter filters and settle to transform:none, because filtered glyph layers clip italic overhang and inherited text shadows.
 - Keep the PHOBOS series in an isolated section after the Steam line, with local fast-start MP4/WebP media and native controls using metadata-only preload; visitors choose when playback downloads begin. Preserve supplied title lettering as a transparent local asset, and round the player wrapper and video together so native controls remain usable.
+
+- Integrate replacement To No One artwork through its supplied canvas component and local atlas, preserving the site playback multiplier and paper colour so the existing copy callback and peel remain synchronized.

@@ -1,23 +1,23 @@
 // @ts-nocheck
 // To No One — flickbook cinematic for the Comics page.
-// Usage: <ToNoOneFlickbook src="/to-no-one-atlas.webp" onComplete={() => setShowText(true)} />
+// Usage: <ToNoOneFlickbook src="/to-no-one-atlas-watercolour.webp" onComplete={() => setShowText(true)} />
 // Give the parent element a size (for example the full viewport). On wide screens the scene
 // settles in the left half; on tall screens it settles in the top half.
 import { useEffect, useRef } from "react";
 
 export const TO_NO_ONE_PAPER = "#EADFCD";
 
-export default function ToNoOneFlickbook({ src = "/to-no-one-atlas.webp", play = true, paper = TO_NO_ONE_PAPER, settle = "auto", onComplete, className, style }) {
+export default function ToNoOneFlickbook({ src = "/to-no-one-atlas-watercolour.webp", play = true, paper = TO_NO_ONE_PAPER, settle = "auto", wobble = 0, flick = false, onComplete, className, style }) {
   const ref = useRef(null);
   const api = useRef(null);
   const done = useRef(onComplete);
   done.current = onComplete;
   useEffect(() => {
     if (!ref.current) return;
-    api.current = createToNoOne(ref.current, { src, paper, settle, autoplay: false, onComplete: () => done.current && done.current() });
+    api.current = createToNoOne(ref.current, { src, paper, settle, wobble, flick, autoplay: false, onComplete: () => done.current && done.current() });
     return () => { api.current && api.current.destroy(); api.current = null; };
-  }, [src, paper, settle]);
-  useEffect(() => { if (play && api.current) api.current.play(); }, [play, src, paper, settle]);
+  }, [src, paper, settle, wobble, flick]);
+  useEffect(() => { if (play && api.current) api.current.play(); }, [play, src, paper, settle, wobble, flick]);
   return <div ref={ref} className={className} style={{ width: "100%", height: "100%", background: paper, ...style }} />;
 }
 
@@ -25,19 +25,24 @@ export default function ToNoOneFlickbook({ src = "/to-no-one-atlas.webp", play =
    createToNoOne(container, { src, autoplay, paper, onSettled, onComplete }) -> { play, restart, seek, destroy } */
 function createToNoOne(container, opts) {
   opts = opts || {};
-  var META = {"frame": [0, 0, 624, 850], "outside": [624, 0, 624, 850], "head": [1250, 0, 226, 200], "headC": [145.5, 118], "bird": [1250, 210, 90, 55], "birdAt": [384, 424], "quads": [[[160, 183], [300, 152], [300, 303], [160, 322]], [[333, 144], [524, 101], [523, 270], [332, 298]], [[161, 361], [521, 313], [521, 720], [161, 697]]]};
+  var META = {"frame": [0, 0, 754, 803], "paint": [756, 0, 806, 605], "bird2": [756, 608, 104, 79], "bird3": [862, 608, 104, 79], "bird4": [968, 608, 104, 79], "leaves": [1564, 0, 806, 605], "head": [2372, 0, 680, 700], "blink": [2372, 703, 128, 178], "frameAt": [198, 33], "quads": [[[361, 229], [437, 218], [438, 313], [361, 319]], [[362, 334], [438, 328], [438, 412], [362, 421]], [[452, 216], [536, 203], [537, 305], [452, 312]], [[453, 327], [537, 320], [538, 417], [453, 416]], [[363, 445], [530, 444], [531, 653], [363, 634]], [[602, 315], [697, 307], [697, 405], [603, 415]], [[603, 194], [696, 180], [697, 291], [602, 299]], [[713, 178], [806, 164], [804, 282], [713, 289]], [[714, 306], [804, 298], [807, 412], [715, 410]], [[595, 443], [806, 439], [800, 684], [596, 660]]], "paintAt": [0, 0], "sky": [227, 232, 225], "leafTiles": [[0, 0], [40, 0], [80, 0], [120, 0], [160, 0], [200, 0], [240, 0], [280, 0], [320, 0], [360, 0], [400, 0], [440, 0], [480, 0], [520, 0], [560, 0], [600, 0], [640, 0], [0, 40], [40, 40], [80, 40], [120, 40], [160, 40], [200, 40], [240, 40], [280, 40], [320, 40], [360, 40], [400, 40], [440, 40], [480, 40], [520, 40], [560, 40], [600, 40], [640, 40], [680, 40], [0, 80], [40, 80], [80, 80], [120, 80], [160, 80], [200, 80], [240, 80], [280, 80], [320, 80], [360, 80], [400, 80], [440, 80], [480, 80], [520, 80], [560, 80], [600, 80], [640, 80], [680, 80], [0, 120], [40, 120], [80, 120], [120, 120], [160, 120], [200, 120], [240, 120], [280, 120], [320, 120], [360, 120], [400, 120], [440, 120], [480, 120], [520, 120], [560, 120], [600, 120], [640, 120], [680, 120], [0, 160], [40, 160], [80, 160], [120, 160], [200, 160], [240, 160], [280, 160], [320, 160], [400, 160], [440, 160], [480, 160], [520, 160], [560, 160], [600, 160], [640, 160], [680, 160], [720, 160], [0, 200], [40, 200], [80, 200], [120, 200], [200, 200], [240, 200], [280, 200], [320, 200], [360, 200], [400, 200], [440, 200], [480, 200], [520, 200], [560, 200], [600, 200], [640, 200], [680, 200], [720, 200], [0, 240], [40, 240], [80, 240], [120, 240], [160, 240], [200, 240], [240, 240], [280, 240], [320, 240], [360, 240], [400, 240], [440, 240], [480, 240], [520, 240], [560, 240], [600, 240], [640, 240], [680, 240], [0, 280], [40, 280], [160, 280], [200, 280], [320, 280], [360, 280], [400, 280], [440, 280], [480, 280], [520, 280], [560, 280], [600, 280], [680, 280], [720, 280], [0, 320], [40, 320], [160, 320], [200, 320], [400, 320], [440, 320], [480, 320], [520, 320], [560, 320], [600, 320], [640, 320], [680, 320], [720, 320], [760, 320], [0, 360], [40, 360], [160, 360], [200, 360], [280, 360], [320, 360], [400, 360], [440, 360], [480, 360], [520, 360], [560, 360], [600, 360], [640, 360], [680, 360], [720, 360], [760, 360], [0, 400], [40, 400], [160, 400], [200, 400], [240, 400], [280, 400], [320, 400], [360, 400], [400, 400], [440, 400], [480, 400], [520, 400], [560, 400], [600, 400], [640, 400], [680, 400], [720, 400], [760, 400], [0, 440], [40, 440], [120, 440], [160, 440], [200, 440], [240, 440], [280, 440], [320, 440], [360, 440], [400, 440], [440, 440], [480, 440], [520, 440], [560, 440], [600, 440], [640, 440], [680, 440], [720, 440], [760, 440], [0, 480], [40, 480], [120, 480], [160, 480], [200, 480], [240, 480], [280, 480], [320, 480], [360, 480], [400, 480], [440, 480], [480, 480], [520, 480], [560, 480], [600, 480], [640, 480], [680, 480], [720, 480], [760, 480], [0, 520], [120, 520], [160, 520], [200, 520], [240, 520], [280, 520], [320, 520], [360, 520], [400, 520], [440, 520], [480, 520], [520, 520], [560, 520], [600, 520], [640, 520], [680, 520], [720, 520], [760, 520], [80, 560], [120, 560], [160, 560], [200, 560], [240, 560], [280, 560], [320, 560], [360, 560], [400, 560], [440, 560], [480, 560], [520, 560], [560, 560], [600, 560], [640, 560], [680, 560], [720, 560], [760, 560]], "leafT": 40, "birdC": [279.3, 327.6], "birdAt": [228, 288], "headC": [372, 367], "headR": 207, "neck": [282, 696], "blinkAt": [446, 234], "paintSize": [1152, 864]};
   var PAPER = opts.paper || '#EADFCD';
+  var FLICK = !!opts.flick;   // true: stepped 12-a-second flickbook movement; false: smooth
+  var WB = opts.wobble == null ? 0 : +opts.wobble, WX = Math.max(0, WB - 1), calm = 1;   // how differently each page is 'redrawn'
   var FPS = 12;                       // flickbook frame rate
   var TAU = Math.PI * 2;
 
   // ---------- world constants (1 unit = 1 pixel of the character art) ----------
   var R = 66;                          // head radius
-  var NECK = 12, TORSO = 96, THIGH = 76, SHIN = 76, UARM = 54, FARM = 58, FOOT = 24;
+  var NECK = 3, TORSO = 96, THIGH = 76, SHIN = 76, UARM = 54, FARM = 58, FOOT = 24;
   var STRIDE = 100, CYCLE = 1.15;      // walk
   var V0 = 2 * STRIDE / CYCLE;
-  var WS = 0.52, WXO = 50, WYO = -672; // window art scale and top-left in world
-  var LIGHT = { x: 620, h: 950, z: -320 }, WINZ = -120, KY = 0.42;
-  var INK = '#1d1d20';
+  var WS = 0.48, WXO = -52, WYO = -659;  // window painting: scale and where its (0,0) sits in the world
+  var PS = 1.2, POX = 139.8, POY = 106.9;   // outdoor view: smaller, with the bird three-quarters across its pane like the pencil version    // tree painting: scale and position behind the glass (window-art pixels)
+  var HS = R / META.headR;               // head painting to world
+  var HOFF = { x: (META.headC[0] - META.neck[0]) * HS, y: (META.headC[1] - META.neck[1]) * HS };
+  var LIGHT = { x: 680, h: 820, z: -320 }, WINZ = -120, KY = 0.42;
+  var INK = '#1a1918';
 
   function wq(p) { return { x: WXO + p[0] * WS, y: WYO + p[1] * WS }; }
   var PANES = META.quads.map(function (q) { return q.map(wq); });
@@ -45,7 +50,6 @@ function createToNoOne(container, opts) {
   PANES.forEach(function (q) { q.forEach(function (p) {
     PB.x0 = Math.min(PB.x0, p.x); PB.x1 = Math.max(PB.x1, p.x);
     PB.y0 = Math.min(PB.y0, p.y); PB.y1 = Math.max(PB.y1, p.y); }); });
-  var WIN_RIGHT = WXO + 592 * WS, SILL_Y = WYO + 800 * WS;
 
   // ---------- helpers ----------
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -92,11 +96,11 @@ function createToNoOne(container, opts) {
         tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
         function at(i, j) { return a[(((j % n) + n) % n) * n + (((i % n) + n) % n)]; }
         return lerp(lerp(at(x0, y0), at(x0 + 1, y0), tx), lerp(at(x0, y0 + 1), at(x0 + 1, y0 + 1), tx), ty); }; }
-    var tooth = field(4), tooth2 = field(8), blot = field(64);
+    var tooth = field(4), tooth2 = field(8), blot = field(64), wash = field(128), mid = field(16);
     for (var y = 0; y < GN; y++) for (var x = 0; x < GN; x++) {
       var emb = (tooth(x, y) - tooth(x + 2.2, y + 2.2)) * 1.0 + (tooth2(x, y) - tooth2(x + 3, y + 3)) * 0.8;   // lit from top-left
       var fibre = hash(y * 3.1 + (x >> 4) * 17.7) > 0.93 ? 0.6 : 0;
-      var v = 255 - (r() * 9 + clamp(0.42 + emb, 0, 1) * 19 + blot(x, y) * 6 + fibre * 6);
+      var v = 255 - (r() * 7 + clamp(0.42 + emb, 0, 1) * 19 + blot(x, y) * 6 + wash(x, y) * 7 + mid(x, y) * 3 + fibre * 5);
       var k = (y * GN + x) * 4; d[k] = v; d[k + 1] = v - 1; d[k + 2] = v - 3; d[k + 3] = 255; sum += v;
     }
     g.putImageData(id, 0, 0); grainMean = sum / (GN * GN * 255);
@@ -165,7 +169,8 @@ function createToNoOne(container, opts) {
     var sh = { x: hip.x + up.x * TORSO, y: hip.y + up.y * TORSO - breath };
     var nk = { x: sh.x + up.x * NECK, y: sh.y + up.y * NECK };
     var ha = lean * 0.5 - 0.21 * look + Math.sin(2 * TAU * ph + 0.6) * 0.02 * w;
-    var hc = { x: nk.x + Math.sin(ha) * (R - 2), y: nk.y - Math.cos(ha) * (R - 2) };
+    var ch = Math.cos(ha), shn = Math.sin(ha);
+    var hc = { x: nk.x + HOFF.x * ch - HOFF.y * shn, y: nk.y + HOFF.x * shn + HOFF.y * ch };
     function leg(phase, side) {
       var L = legPose(hip.x, hip.y, phase, w);
       var an = { x: hip.x + L.ax + side * 7 * (1 - w), y: L.ay };
@@ -178,7 +183,7 @@ function createToNoOne(container, opts) {
       var bend = (0.2 + 0.28 * Math.max(0, Math.sin(TAU * phase))) * w + 0.06 * (1 - w);
       var el = { x: sh.x + Math.cos(a1) * UARM, y: sh.y + 3 + Math.sin(a1) * UARM };
       var a2 = a1 - bend;
-      return { sh: { x: sh.x, y: sh.y + 3 }, el: el, hand: { x: el.x + Math.cos(a2) * FARM, y: el.y + Math.sin(a2) * FARM }, a: a2 };
+      return { sh: { x: sh.x, y: sh.y + 1 }, el: el, hand: { x: el.x + Math.cos(a2) * FARM, y: el.y + Math.sin(a2) * FARM }, a: a2 };
     }
     return { hip: hip, sh: sh, nk: nk, hc: hc, ha: ha, w: w, look: look,
       legF: leg(ph + 0.5, -1), legN: leg(ph, 1), armF: arm(ph, -1), armN: arm(ph + 0.5, 1) };
@@ -205,13 +210,14 @@ function createToNoOne(container, opts) {
   function buildEvents() {
     var r = rng(opts.seed || 20261116), blinks = [], gusts = [], pecks = [], t;
     blinks.push(Math.min(1.4, TL.tArr * 0.35), TL.tArr * 0.78, TL.tArr + 1.6);
-    t = TL.cam1 + 0.8; var gaps = [8, 10, 4];
-    for (var i = 0; i < 400; i++) { blinks.push(t); if (r() < 0.18) blinks.push(t + 0.42); t += gaps[i % 3] * (0.8 + r() * 0.45); }
+    blinks.push(TL.cam0 + 1.9, TL.cam0 + 4.6);
+    t = TL.cam1 + 0.6; var gaps = [4.5, 7, 2.8, 9, 5.5, 3.4, 6.2];
+    for (var i = 0; i < 400; i++) { blinks.push(t); if (r() < 0.18) blinks.push(t + 0.42); t += gaps[i % 7] * (0.75 + r() * 0.6); }
     t = 0.4; for (i = 0; i < 2500; i++) { var dur = 0.7 + r() * 1.1; gusts.push([t, dur, 0.45 + r() * 0.55]); t += dur * 0.6 + 0.6 + r() * 2.2; }
-    t = TL.winA + 1.2; for (i = 0; i < 700; i++) { pecks.push([t, r() < 0.4 ? 1 : 0]); t += 2.6 + r() * 5.5; }
+    t = TL.winA + 1.6; for (i = 0; i < 700; i++) { var u = r(); pecks.push([t, u < 0.45 ? 0 : u < 0.7 ? 1 : 2]); t += 2.4 + r() * 5.2; }
     events = { blinks: blinks, gusts: gusts, pecks: pecks };
   }
-  var BLINK = [0.45, 0, 0, 0.45];               // eye openness on each flick frame
+  var BLINK = [1, 0, 0, 1];               // eye openness on each flick frame
   function eyeOpen(t) {
     var b = events.blinks;
     for (var i = 0; i < b.length; i++) { if (b[i] > t) break; var f = Math.floor((t - b[i]) * FPS + 1e-6); if (f < BLINK.length) return BLINK[f]; }
@@ -222,7 +228,7 @@ function createToNoOne(container, opts) {
     for (var i = 0; i < g.length; i++) { if (g[i][0] > t) break; var u = (t - g[i][0]) / g[i][1]; if (u < 1) v += g[i][2] * Math.pow(Math.sin(Math.PI * u), 2); }
     return v;
   }
-  var PECK = [[0, 10, 26, 30, 12, 0], [0, 12, 28, 28, 8, 0, 0, 14, 30, 26, 8, 0]];
+  var PECK = [[3, 3, 2, 2, 2, 3, 3], [3, 2, 2, 3, 3, 2, 2, 2, 3, 3], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]];   // which of your bird keyframes shows on each page
   function peckAt(t) {
     var p = events.pecks;
     for (var i = 0; i < p.length; i++) { if (p[i][0] > t) break; var seq = PECK[p[i][1]], f = Math.floor((t - p[i][0]) * FPS + 1e-6); if (f < seq.length) return seq[f]; }
@@ -231,7 +237,7 @@ function createToNoOne(container, opts) {
 
   // ---------- camera ----------
   function shotA() {
-    var r = { x0: -430, x1: 440, y0: -700, y1: 80 };
+    var r = { x0: -430, x1: 440, y0: -700, y1: 80 };   // same opening shot as the pencil version
     var z = Math.min(W / (r.x1 - r.x0), H / (r.y1 - r.y0));
     return { cx: (r.x0 + r.x1) / 2, cy: (r.y0 + r.y1) / 2, zoom: z, sx: W / 2, sy: H / 2 };
   }
@@ -240,7 +246,7 @@ function createToNoOne(container, opts) {
     if (m !== 'auto') return m;
     return W / H > 1.25 ? 'left' : (H / W > 1.3 ? 'top' : 'center');
   }
-  function shotB() { return shotIn({ x0: -70, x1: WIN_RIGHT + 8, y0: -480, y1: -236 }); }   // his face and the tree side of the window
+  function shotB() { return shotIn({ x0: -70, x1: 365.84, y0: -480, y1: -236 })   /* same end shot as the pencil version */; }   // his face and the tree side of the window
   function shotIn(r) {
     var m = settleMode(), rw = W, rh = H, sx = W / 2, sy = H / 2;
     if (m === 'left') { rw = W * 0.56; sx = W * 0.28; }
@@ -281,18 +287,24 @@ function createToNoOne(container, opts) {
     // the shaft itself, fading as it leaves the glass
     var hl = hull(all), far = castFloor(LIGHT, PB.x0, -PB.y0, WINZ);
     var g = lctx.createLinearGradient((PB.x0 + PB.x1) / 2, (PB.y0 + PB.y1) / 2, far.x * 0.75, far.y);
-    g.addColorStop(0, 'rgba(255,251,238,' + (0.42 * L) + ')'); g.addColorStop(1, 'rgba(255,251,238,' + (0.14 * L) + ')');
+    g.addColorStop(0, 'rgba(255,247,226,' + (0.42 * L) + ')'); g.addColorStop(1, 'rgba(255,247,226,' + (0.13 * L) + ')');
     lctx.fillStyle = g; poly(lctx, hl); lctx.fill();
     // pools of light on the floor, one per pane (the bars cast their own gaps)
-    lctx.fillStyle = 'rgba(255,251,238,' + (0.8 * L) + ')';
+    lctx.fillStyle = 'rgba(255,248,230,' + (0.78 * L) + ')';
     patches.forEach(function (p) { poly(lctx, p); lctx.fill(); });
   }
 
   function limbPath(c, pts, jit) {
     c.beginPath();
+    var a = 1.3 * WB * calm, px = 0, py = 0;
     for (var i = 0; i < pts.length; i++) {
-      var x = pts[i].x + (jit ? (hash(jit + i * 7.3) - 0.5) * 1.3 : 0), y = pts[i].y + (jit ? (hash(jit + i * 3.9 + 50) - 0.5) * 1.3 : 0);
-      i ? c.lineTo(x, y) : c.moveTo(x, y);
+      var x = pts[i].x + (jit ? (hash(jit + i * 7.3) - 0.5) * a : 0), y = pts[i].y + (jit ? (hash(jit + i * 3.9 + 50) - 0.5) * a : 0);
+      if (!i) c.moveTo(x, y);
+      else if (jit && WX > 0) {   // a hand-drawn line is never quite straight, and never bows the same way twice
+        var dx = x - px, dy = y - py, l = Math.sqrt(dx * dx + dy * dy) || 1, b = (hash(jit + i * 11.9 + 200) - 0.5) * 4.2 * WX * calm;
+        c.quadraticCurveTo((px + x) / 2 - dy / l * b, (py + y) / 2 + dx / l * b, x, y);
+      } else c.lineTo(x, y);
+      px = x; py = y;
     }
   }
   function figureLimbs(P) {
@@ -302,7 +314,7 @@ function createToNoOne(container, opts) {
   function drawShadow(cam, P, light, alpha, soft) {
     if (alpha <= 0.004) return;
     sctx.save(); setCam(sctx, cam, DPR * SS);
-    sctx.globalAlpha = alpha; sctx.strokeStyle = sctx.fillStyle = 'rgb(58,44,34)';
+    sctx.globalAlpha = alpha; sctx.strokeStyle = sctx.fillStyle = 'rgb(66,64,78)';
     sctx.lineCap = sctx.lineJoin = 'round';
     function pr(p) { return castFloor(light, p.x, -p.y, 0); }
     // everything in one path so overlaps do not double up
@@ -314,7 +326,8 @@ function createToNoOne(container, opts) {
     for (var i = 0; i < 28; i++) {
       var a = i / 28 * TAU, ca = Math.cos(a), sa = Math.sin(a);
       var back = Math.max(0, -ca * 0.75 - sa * 0.55);          // hair bulks out behind and above
-      var rr = R * (1 + 0.5 * back);
+      var front = Math.max(0, ca * 0.8 + sa * 0.6);   // respirator and collar
+      var rr = R * (1 + 0.5 * back + 0.45 * front);
       var q = pr({ x: P.hc.x + ca * rr, y: P.hc.y + sa * rr });
       i ? sctx.lineTo(q.x, q.y) : sctx.moveTo(q.x, q.y);
     }
@@ -324,64 +337,85 @@ function createToNoOne(container, opts) {
 
   function drawWindow(cam, alpha, L, t) {
     if (alpha <= 0.004) return;
-    var f = META.frame, o = META.outside, b = META.bird;
+    var f = META.frame, o = META.paint, b = META.bird, FX = META.frameAt[0], FY = META.frameAt[1];
+    var fx = WXO + FX * WS, fy = WYO + FY * WS;
     ctx.save(); setCam(ctx, cam, DPR);
-    // daylight in the glass
-    ctx.fillStyle = 'rgba(255,253,245,' + (0.95 * L * alpha) + ')';
-    PANES.forEach(function (q) { poly(ctx, grow(q, 1.6)); ctx.fill(); });
-    // outdoors: tree and bird, clipped to the glass
+    ctx.fillStyle = 'rgba(255,252,240,' + (0.95 * L * alpha) + ')';
+    PANES.forEach(function (q) { poly(ctx, grow(q, 2)); ctx.fill(); });
+    // outdoors: the tree painting and the bird, clipped to the glass
     ctx.save();
-    ctx.beginPath(); PANES.forEach(function (q) { q.forEach(function (p, i) { var x = p.x - ((i === 0 || i === 3) ? 3 : 0); i ? ctx.lineTo(x, p.y) : ctx.moveTo(x, p.y); }); ctx.closePath(); }); ctx.clip();
-    // composed at the art's own resolution first, so the moving strips leave no seams
+    ctx.beginPath(); PANES.forEach(function (q) { var g2 = grow(q, 3); g2.forEach(function (p, i) { i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }); ctx.closePath(); }); ctx.clip();
+    // composed at the window art's own resolution first; whole-pixel rows so the moving strips leave no seams
     octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, outC.width, outC.height);
-    var gust = gustAt(t), STRIP = 4;
-    for (var y = 96; y < 728; y += STRIP) {
-      var sway = gust * (1.5 * Math.sin(y * 0.041 + t * 5.1) + 0.9 * Math.sin(y * 0.093 - t * 7.7 + 1.7));
-      octx.drawImage(atlas, o[0] + 146, o[1] + y, 384, STRIP, 146, y, 384 + sway * 1.6, STRIP);
+    var cb = shotB(), PAR = 0.035;
+    var pdx = PAR * (cam.cx - cb.cx) / WS, pdy = PAR * (cam.cy - cb.cy) / WS;
+    var pz = Math.pow(cam.zoom / cb.zoom, -0.04), gcx = 585 - FX, gcy = 424 - FY;
+    octx.setTransform(pz, 0, 0, pz, gcx - pz * gcx + pdx, gcy - pz * gcy + pdy);
+    var gust = gustAt(t), sx0 = POX + META.paintAt[0] * PS - FX, sy0 = POY + META.paintAt[1] * PS - FY;
+    // the painting itself stays still; only the leaves move, each small patch of foliage in its own little way
+    octx.fillStyle = 'rgb(' + META.sky.join(',') + ')'; octx.fillRect(-60, -60, outC.width + 120, outC.height + 120);   // open sky behind the tree
+    octx.drawImage(atlas, o[0], o[1], o[2], o[3], sx0, sy0, o[2] * PS, o[3] * PS);
+    var lv = META.leaves, T = META.leafT, LT = META.leafTiles;
+    for (var li = 0; li < LT.length; li++) {
+      var tx = LT[li][0], ty = LT[li][1];
+      var hh = hash(tx * 0.37 + ty * 1.91), ph = tx * 0.013 + ty * 0.021 + hh * 4.0;
+      var amp = gust * (0.6 + 0.8 * hh) * 1.3;
+      var dx = amp * (Math.sin(t * 2.3 + ph) + 0.45 * Math.sin(t * 5.7 + ph * 1.7));
+      var dy = amp * 0.45 * Math.sin(t * 3.1 + ph * 1.3 + 1.1);
+      var tw = Math.min(T, lv[2] - tx), th = Math.min(T, lv[3] - ty);
+      octx.drawImage(atlas, lv[0] + tx, lv[1] + ty, tw, th, sx0 + tx * PS + dx, sy0 + ty * PS + dy, tw * PS, th * PS);
     }
-    var peck = peckAt(t) * Math.PI / 180;
-    octx.translate(META.birdAt[0] + 50, META.birdAt[1] + 53); octx.rotate(peck);
-    octx.drawImage(atlas, b[0], b[1], b[2], b[3], -50, -53, b[2], b[3]);
-    ctx.globalAlpha = alpha * 0.94;
-    ctx.drawImage(outC, 0, 0, f[2], f[3], WXO, WYO, f[2] * WS, f[3] * WS);
-    ctx.restore();
-    // the frame
+    var kf = peckAt(t);
+    if (kf > 1) {
+      var bp = META['bird' + kf], bx = POX + META.birdAt[0] * PS - FX, by = POY + META.birdAt[1] * PS - FY;
+      octx.drawImage(atlas, bp[0], bp[1], bp[2], bp[3], bx, by, bp[2] * PS, bp[3] * PS);
+    }
     ctx.globalAlpha = alpha;
-    ctx.drawImage(atlas, f[0], f[1], f[2], f[3], WXO, WYO, f[2] * WS, f[3] * WS);
+    ctx.drawImage(outC, 0, 0, f[2], f[3], fx, fy, f[2] * WS, f[3] * WS);
+    ctx.restore();
+    // the frame and curtains
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(atlas, f[0], f[1], f[2], f[3], fx, fy, f[2] * WS, f[3] * WS);
     ctx.restore();
   }
 
   function drawFigure(cam, P, t, lit, boil, am, jit) {
     var h = META.head, hc = META.headC;
     ctx.save(); setCam(ctx, cam, DPR);
-    if (jit) { ctx.translate((hash(jit) - 0.5) * 1.1, (hash(jit + 9) - 0.5) * 0.9); }
+    if (jit) { ctx.translate((hash(jit) - 0.5) * 1.1 * WB, (hash(jit + 9) - 0.5) * 0.9 * WB); }
     ctx.lineCap = ctx.lineJoin = 'round';
     var limbs = figureLimbs(P), feet = [[P.legF.ankle, P.legF.toe], [P.legN.ankle, P.legN.toe]];
     // pencil lines: a solid pass and a looser one on top, re-drawn a little differently each flick
-    ctx.strokeStyle = INK; ctx.globalAlpha = am * (0.9); ctx.lineWidth = 6.2;
+    var lw = 1 + (hash(boil + 77) - 0.5) * 0.17 * WX * calm, ink = 0.9 + (hash(boil + 78) - 0.5) * 0.05 * WX * calm;
+    ctx.strokeStyle = INK; ctx.globalAlpha = am * (ink); ctx.lineWidth = 4.6 * lw;
     limbs.forEach(function (l, i) { limbPath(ctx, l, boil + i * 31); ctx.stroke(); });
-    ctx.lineWidth = 7.6; feet.forEach(function (l, i) { limbPath(ctx, l, boil + 400 + i * 31); ctx.stroke(); });
-    ctx.globalAlpha = am * (0.32); ctx.lineWidth = 2.4;
+    ctx.lineWidth = 5.4 * lw; feet.forEach(function (l, i) { limbPath(ctx, l, boil + 400 + i * 31); ctx.stroke(); });
+    ctx.globalAlpha = am * (0.3); ctx.lineWidth = 1.5;
     limbs.forEach(function (l, i) { limbPath(ctx, l, boil * 1.7 + 900 + i * 13); ctx.stroke(); });
     // hands
     ctx.globalAlpha = am * (0.9); ctx.fillStyle = INK;
-    [P.armF, P.armN].forEach(function (a) { ctx.save(); ctx.translate(a.hand.x, a.hand.y); ctx.rotate(a.a); ctx.beginPath(); ctx.ellipse(1, 0, 6.5, 4.6, 0, 0, TAU); ctx.fill(); ctx.restore(); });
+    [P.armF, P.armN].forEach(function (a) { ctx.save(); ctx.translate(a.hand.x, a.hand.y); ctx.rotate(a.a); ctx.beginPath(); ctx.ellipse(0.5, 0, 3.4 * lw, 2.6 * (2 - lw), 0, 0, TAU); ctx.fill(); ctx.restore(); });
     // light catching the side that faces the window
     if (lit > 0.01) {
-      ctx.strokeStyle = '#fff8e8'; ctx.lineWidth = 2.6;
+      ctx.strokeStyle = '#fff7e4'; ctx.lineWidth = 2;
       limbs.concat(feet).forEach(function (l, i) {
         var mid = l[1], k = litAt(mid.x, -mid.y) * lit; if (k < 0.02) return;
         ctx.globalAlpha = am * (0.3 * k); ctx.save(); ctx.translate(2.2, -0.9); limbPath(ctx, l, boil + i * 31); ctx.stroke(); ctx.restore();
       });
     }
-    // head: drawn in rings so the hair can lag behind the skull
-    var hw = jit ? 1 : 0.4;
-    ctx.translate(P.hc.x, P.hc.y); ctx.rotate(P.ha + (hash(boil + 3) - 0.5) * 0.02 * hw);
-    ctx.scale(1 + (hash(boil + 5) - 0.5) * 0.013 * hw, 1 + (hash(boil + 6) - 0.5) * 0.013 * hw);
-    // the whole head drawing turns a touch with the hair spring: the outline is a circle, so only the hair reads as moving
+    // head: your painting, redrawn very slightly differently on each page
+    var hw = (jit ? 1 : 0.4) * WB, hx = (jit ? 1 : 0.4) * WX;
+    ctx.translate(P.nk.x + (hash(boil + 21) - 0.5) * 0.5 * hx, P.nk.y + (hash(boil + 22) - 0.5) * 0.5 * hx);
+    ctx.rotate(P.ha + hair.a * 0.3 + (hash(boil + 3) - 0.5) * 0.014 * hw);
+    ctx.transform(1, 0, (hash(boil + 23) - 0.5) * 0.022 * hx, 1, 0, 0);
+    ctx.scale(1 + (hash(boil + 5) - 0.5) * 0.012 * hw, 1 + (hash(boil + 6) - 0.5) * 0.012 * hw);
+    ctx.translate(HOFF.x, HOFF.y);   // from here on, (0,0) is the middle of his face
+    // the head nods a touch with the hair spring, pivoting on the neck
     ctx.globalAlpha = am * (1);
-    ctx.save(); ctx.rotate(hair.a * 0.85);
+    var o = eyeOpen(t), bl = META.blink;
+    ctx.save(); ctx.scale(HS, HS);
     ctx.drawImage(atlas, h[0], h[1], h[2], h[3], -hc[0], -hc[1], h[2], h[3]);
+    if (o < 0.5) ctx.drawImage(atlas, bl[0], bl[1], bl[2], bl[3], META.blinkAt[0] - hc[0], META.blinkAt[1] - hc[1], bl[2], bl[3]);
     ctx.restore();
     // face light and form shadow
     var hl = lit * litAt(P.hc.x, -P.hc.y);
@@ -395,31 +429,24 @@ function createToNoOne(container, opts) {
       ctx.fillStyle = d; ctx.fillRect(-R, -R, 2 * R, 2 * R);
       ctx.restore();
     }
-    // eye: a vertical dash that turns horizontal when he blinks
-    var o = eyeOpen(t);
-    ctx.strokeStyle = INK; ctx.globalAlpha = am * (0.93); ctx.lineWidth = 7.4; ctx.lineCap = 'round';
-    ctx.beginPath();
-    if (o > 0.9) { ctx.moveTo(33, -31); ctx.lineTo(41.5, 0); }
-    else if (o > 0.2) { ctx.moveTo(35.5, -19); ctx.lineTo(39, -8); }
-    else { ctx.moveTo(24, -9); ctx.lineTo(51, -11); }
-    ctx.stroke();
     ctx.restore();
   }
 
-  var lastSettled = false;
+  var lastSettled = false, washC = null, WASH = { x: -150, y: -1000, w: 800, h: 1000, k: 0.5 };
   function render(t) {
     var fq = Math.floor(t * FPS + 1e-6), tq = fq / FPS;
-    var cam = camAt(t), P = pose(tq);
+    var cam = camAt(t), pt = FLICK ? tq : t, P = pose(pt);
     var winA = sstep(TL.winA, TL.winA + 1.4, t), L = sstep(TL.light0, TL.tArr + 0.7, t) * winA;
-    var moving = t < TL.tArr + 0.95, boil = (moving ? fq : Math.floor(t * 4)) * 13.37 + 1;
+    var moving = t < TL.tArr + 0.95; calm = moving ? 1 : 0.5;
+    var boil = FLICK ? (moving ? fq : Math.floor(t * 4)) * 13.37 + 1 : 1;
     var chestLit = L * litAt(P.sh.x, -P.sh.y + 0);
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = PAPER_LIT; ctx.fillRect(0, 0, canvas.width, canvas.height);
     // the room dims a touch around him so the daylight reads
     if (L > 0.001) {
       ctx.save(); setCam(ctx, cam, DPR);
-      var g = ctx.createRadialGradient(40, -360, 260, 40, -360, 900);
-      g.addColorStop(0, 'rgba(70,52,38,' + (0.3 * L) + ')'); g.addColorStop(0.55, 'rgba(70,52,38,' + (0.2 * L) + ')'); g.addColorStop(1, 'rgba(74,56,40,0)');
+      var g = ctx.createRadialGradient(200, -450, 260, 200, -450, 950);
+      g.addColorStop(0, 'rgba(112,92,72,' + (0.2 * L) + ')'); g.addColorStop(0.55, 'rgba(112,92,72,' + (0.13 * L) + ')'); g.addColorStop(1, 'rgba(112,92,72,0)');
       ctx.fillStyle = g; ctx.fillRect(-3000, -3000, 6000, 6000); ctx.restore();
       drawLight(cam, L);
       ctx.imageSmoothingEnabled = true; ctx.drawImage(lightC, 0, 0, canvas.width, canvas.height);
@@ -429,8 +456,22 @@ function createToNoOne(container, opts) {
     drawShadow(cam, P, { x: P.hip.x + 70, h: 2100, z: -260 }, 0.2 * (1 - 0.75 * chestLit), 13);
     drawShadow(cam, P, LIGHT, 0.58 * chestLit, 9);
     ctx.drawImage(shadC, 0, 0, canvas.width, canvas.height);
+    if (winA > 0.004) {   // the painted wash around the window: drawn once, reused every frame
+      if (!washC) {
+        washC = document.createElement('canvas'); washC.width = WASH.w * WASH.k; washC.height = WASH.h * WASH.k;
+        var wc = washC.getContext('2d'); wc.setTransform(WASH.k, 0, 0, WASH.k, -WASH.x * WASH.k, -WASH.y * WASH.k);
+        [[240, -450, 280, 0.07], [150, -370, 220, 0.05], [330, -530, 200, 0.05], [230, -300, 250, 0.04]].forEach(function (w) {
+          var wg = wc.createRadialGradient(w[0], w[1], w[2] * 0.25, w[0], w[1], w[2]);
+          wg.addColorStop(0, 'rgba(176,150,118,' + (w[3] * 0.7) + ')'); wg.addColorStop(0.7, 'rgba(176,150,118,' + (w[3] * 0.4) + ')'); wg.addColorStop(1, 'rgba(176,150,118,0)');
+          wc.fillStyle = wg; wc.fillRect(w[0] - w[2], w[1] - w[2], w[2] * 2, w[2] * 2);
+        });
+      }
+      ctx.save(); setCam(ctx, cam, DPR); ctx.globalAlpha = winA;
+      ctx.drawImage(washC, WASH.x, WASH.y, WASH.w, WASH.h);
+      ctx.restore();
+    }
     drawWindow(cam, winA, L, t);
-    drawFigure(cam, P, t, L, boil, 1, moving ? fq : 0);
+    drawFigure(cam, P, t, L, boil, 1, FLICK && moving ? fq : 0);
     // dust in the shaft
     if (L > 0.05) {
       ctx.save(); setCam(ctx, cam, DPR); ctx.fillStyle = '#fffaf0';
@@ -451,7 +492,7 @@ function createToNoOne(container, opts) {
     // paper grain over everything, so the drawing sits in the page
     if (!grainPat) grainPat = ctx.createPattern(grain, 'repeat');
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; // the grain belongs to the page, so it pans and zooms with the camera
-    var gk = DPR * cam.zoom * (0.85 / shotB().zoom), gx = (cam.sx - cam.cx * cam.zoom) * DPR, gy = (cam.sy - cam.cy * cam.zoom) * DPR;
+    var gk = DPR * cam.zoom * (0.62 / shotB().zoom), gx = (cam.sx - cam.cx * cam.zoom) * DPR, gy = (cam.sy - cam.cy * cam.zoom) * DPR;
     ctx.setTransform(gk, 0, 0, gk, gx, gy); ctx.fillStyle = grainPat;
     ctx.fillRect(-gx / gk - 1, -gy / gk - 1, cw / gk + 2, ch / gk + 2); ctx.restore();
   }
@@ -472,18 +513,18 @@ function createToNoOne(container, opts) {
     if (!TL || !playing) { buildTimeline(); buildEvents(); }
     dirty = true;
   }
-  function now() { return performance.now() / 1000 * 1.3; } // playback speed
+  function now() { return performance.now() / 1000 * 1.3; } // Preserve the approved site playback speed.
   function tick() {
     raf = 0; if (destroyed) return;
     if (playing && ready && visible) {
       var t = now() - t0, fq = Math.floor(t * FPS);
       lastFrame++;
-      if (t < TL.cam1 + 0.2 || dirty || (lastFrame & 1)) {
+      if (t < TL.cam1 + 0.2 || dirty || !FLICK || (lastFrame & 1)) {
         dirty = false;
-        var tq = fq / FPS; simHair(tq); render(t);
-        if (!lastSettled && t >= TL.cam1) { /* title begins once the camera has stopped */ lastSettled = true; if (opts.onSettled) opts.onSettled(); if (opts.onComplete) opts.onComplete(); }
+        var tq = fq / FPS; simHair(FLICK ? tq : t); render(t);
+        if (!lastSettled && t >= TL.cam1) { lastSettled = true; if (opts.onSettled) opts.onSettled(); if (opts.onComplete) opts.onComplete(); }
       }
-    } else if (dirty && ready && TL) { dirty = false; simHair(Math.floor(pausedAt * FPS + 1e-6) / FPS); render(pausedAt); }
+    } else if (dirty && ready && TL) { dirty = false; simHair(FLICK ? Math.floor(pausedAt * FPS + 1e-6) / FPS : pausedAt); render(pausedAt); }
     raf = requestAnimationFrame(tick);
   }
   function start() {
@@ -503,7 +544,7 @@ function createToNoOne(container, opts) {
   return {
     play: function () { if (!playing) start(); },
     restart: start,
-    seek: function (t) { playing = false; if (!TL) { resize(); } hair.px = null; var a = Math.max(0, t - 1.2); simHair(a); simHair(Math.floor(t * FPS + 1e-6) / FPS); pausedAt = t; render(t); return TL; },
+    seek: function (t) { playing = false; if (!TL) { resize(); } hair.px = null; var a = Math.max(0, t - 1.2); simHair(a); simHair(FLICK ? Math.floor(t * FPS + 1e-6) / FPS : t); pausedAt = t; render(t); return TL; },
     isReady: function () { return ready && !!TL; },
     destroy: function () { destroyed = true; cancelAnimationFrame(raf); if (ro) ro.disconnect(); if (io) io.disconnect(); if (canvas.parentNode) canvas.parentNode.removeChild(canvas); }
   };

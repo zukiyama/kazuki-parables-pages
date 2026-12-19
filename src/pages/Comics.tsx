@@ -40,7 +40,7 @@ import { PagePeel } from "@/components/PagePeel";
 import ToNoOneFlickbook from "@/components/ToNoOneFlickbook";
 import ToNoOneTitle, { TO_NO_ONE_WRITTEN_MS, TO_NO_ONE_TITLE_ART } from "@/components/ToNoOneTitle";
 
-const TO_NO_ONE_ATLAS = "/to-no-one-atlas.webp";
+const TO_NO_ONE_ATLAS = "/to-no-one-atlas-watercolour.webp";
 import comicsKeepGoingArrow from "@/assets/comics-keep-going-arrow.webp";
 import type { RevealSegment } from "@/components/WordReveal";
 
