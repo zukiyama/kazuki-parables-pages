@@ -10,6 +10,7 @@ import toNoOneBedroom from "@/assets/to-no-one-bedroom.webp";
 import sixtiesVarietyShow from "@/assets/sixties-variety-show.webp";
 import circlesSingleCover from "@/assets/circles-single-cover-v4-small.webp";
 import uniqueFaces from "@/assets/god-of-lies-faces-wide.webp";
+import labsMontage from "@/assets/kazukilabs-montage.webp";
 import HomeCinematicSlideshow from "@/components/home/HomeCinematicSlideshow";
 
 /** Text-only reveal: bands stay in normal flow; only copy fades in. */
@@ -86,7 +87,7 @@ const HomeCinematic = () => {
     img.onload = () => img.decode().catch(() => {}).finally(() => setReady(true));
     img.onerror = () => setReady(true);
     img.src = japaneseBackground;
-    [parableBoysStreet, toNoOneBedroom, uniqueFaces].forEach((src) => {
+    [parableBoysStreet, toNoOneBedroom, uniqueFaces, labsMontage].forEach((src) => {
       const i = new Image();
       i.src = src;
       i.decode?.().catch(() => {});
@@ -201,6 +202,18 @@ const HomeCinematic = () => {
           </div>
         </Link>
       </section>
+
+      <Link to="/kazukilabs" className="home-cinematic-labs group relative flex w-full flex-col overflow-hidden bg-ink-black md:flex-row md:items-center" aria-label="New: KazukiLabs">
+        <div className="relative z-10 order-2 px-6 pb-14 pt-2 md:order-1 md:w-[36%] md:shrink-0 md:py-0 md:pl-16 md:pr-4">
+          <Reveal><p className="mb-3 text-xs uppercase tracking-[0.35em] text-background/70"><span className="font-mono">05</span> · <span className="home-cinematic-labs__new font-medium">New</span></p></Reveal>
+          <Reveal delay={120}><h2 className="font-heading text-5xl text-background lg:text-7xl">KazukiLabs</h2></Reveal>
+          <Reveal delay={200}><p className="mt-4 text-xs uppercase tracking-[0.3em] text-background/70">Games · Apps · Animation</p></Reveal>
+          <Reveal delay={280}><span className="mt-6 inline-flex items-center gap-3 whitespace-nowrap text-sm uppercase tracking-[0.25em] text-background">Step inside <span className="inline-block transition-transform duration-300 group-hover:translate-x-2">→</span></span></Reveal>
+        </div>
+        <div className="home-cinematic-labs__art relative order-1 flex min-w-0 items-center justify-center px-4 pb-6 pt-10 md:order-2 md:h-full md:flex-1 md:justify-end md:py-6 md:pl-0 md:pr-10">
+          <img src={labsMontage} alt="A montage of KazukiLabs projects: a desert adventure game, Another Day on PHOBOS, Ultra Ball and Timeline AV" loading="lazy" decoding="async" width={2000} height={1303} className="block h-auto max-h-full w-full max-w-[60rem] object-contain md:w-auto md:max-w-full" />
+        </div>
+      </Link>
 
       <HomeCinematicSlideshow />
 

@@ -619,6 +619,20 @@
 }
 .home-cinematic-upper__img--kaiju { inset: auto 0 0 auto; width: 100vw; max-width: none; height: 320%; }
 .home-cinematic-pair > a { height: 58svh; min-height: 360px; }
+/* KazukiLabs band: a still montage on a violet night glow over the site's ink backing; hover only glows the frame. */
+.home-cinematic-labs {
+  --labs-night: 258 45% 13%;
+  --labs-glow: 264 62% 46%;
+  --labs-coral: 352 62% 66%;
+  background-image: radial-gradient(ellipse 60% 85% at 68% 50%, hsl(var(--labs-glow) / 0.45), transparent 70%), linear-gradient(100deg, hsl(var(--ink-black)) 0%, hsl(var(--labs-night)) 55%, hsl(var(--labs-night)) 100%);
+}
+.home-cinematic-labs__new { color: hsl(var(--labs-coral)); }
+.home-cinematic-labs::after { content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: inset 0 0 0 1px hsl(var(--background) / 0.35), inset 0 0 60px hsl(var(--background) / 0.22), inset 0 0 160px hsl(var(--background) / 0.1); }
+@media (hover: hover) { .home-cinematic-labs:hover::after { opacity: 1; } }
+.home-cinematic-labs:active::after { opacity: 1; transition-duration: 0.25s; }
+@media (min-width: 768px) { .home-cinematic-labs { height: min(58svh, 46vw); min-height: 360px; } }
+@media (max-width: 767px) { .home-cinematic-labs { background-image: radial-gradient(ellipse 90% 55% at 50% 32%, hsl(var(--labs-glow) / 0.45), transparent 72%), linear-gradient(180deg, hsl(var(--labs-night)) 0%, hsl(var(--labs-night)) 60%, hsl(var(--ink-black)) 100%); } }
+@media (prefers-reduced-motion: reduce) { .home-cinematic-labs::after { transition: none; } }
 /* 36vw keeps the policewoman and bike fully in frame on wide, short screens once zoomed out. */
 .home-cinematic-slideshow { height: max(60svh, 36vw); min-height: 400px; }
 /* After the letters land, the word grows modestly and eases to rest, centred in place. Font-size (not transform) keeps glyphs vector-sharp. */
