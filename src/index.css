@@ -619,20 +619,46 @@
 }
 .home-cinematic-upper__img--kaiju { inset: auto 0 0 auto; width: 100vw; max-width: none; height: 320%; }
 .home-cinematic-pair > a { height: 58svh; min-height: 360px; }
-/* KazukiLabs band: a still montage on a violet night glow over the site's ink backing; hover only glows the frame. */
+/* To No One (left third) and KazukiLabs (right two-thirds): the mirror of Circles / God of Lies.
+   Both pictures are sized against the viewport, never the animated divider, so neither moves on hover. */
 .home-cinematic-labs {
   --labs-night: 258 45% 13%;
   --labs-glow: 264 62% 46%;
   --labs-coral: 352 62% 66%;
-  background-image: radial-gradient(ellipse 60% 85% at 68% 50%, hsl(var(--labs-glow) / 0.45), transparent 70%), linear-gradient(100deg, hsl(var(--ink-black)) 0%, hsl(var(--labs-night)) 55%, hsl(var(--labs-night)) 100%);
 }
+.home-cinematic-labs__bg { background-image: radial-gradient(ellipse 90% 55% at 50% 32%, hsl(var(--labs-glow) / 0.45), transparent 72%), linear-gradient(180deg, hsl(var(--labs-night)) 0%, hsl(var(--labs-night)) 60%, hsl(var(--ink-black)) 100%); }
 .home-cinematic-labs__new { color: hsl(var(--labs-coral)); }
-.home-cinematic-labs::after { content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: inset 0 0 0 1px hsl(var(--background) / 0.35), inset 0 0 60px hsl(var(--background) / 0.22), inset 0 0 160px hsl(var(--background) / 0.1); }
-@media (hover: hover) { .home-cinematic-labs:hover::after { opacity: 1; } }
-.home-cinematic-labs:active::after { opacity: 1; transition-duration: 0.25s; }
-@media (min-width: 768px) { .home-cinematic-labs { height: min(58svh, 46vw); min-height: 360px; } }
-@media (max-width: 767px) { .home-cinematic-labs { background-image: radial-gradient(ellipse 90% 55% at 50% 32%, hsl(var(--labs-glow) / 0.45), transparent 72%), linear-gradient(180deg, hsl(var(--labs-night)) 0%, hsl(var(--labs-night)) 60%, hsl(var(--ink-black)) 100%); } }
-@media (prefers-reduced-motion: reduce) { .home-cinematic-labs::after { transition: none; } }
+.home-cinematic-duo__to-no-one { height: 52.5svh; min-height: 300px; }
+.home-cinematic-duo__img { transition: filter 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+.home-cinematic-duo__img--to-no-one { object-position: 30% center; }
+.home-cinematic-duo__art { pointer-events: none; }
+.home-cinematic-duo__panel::after { content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: inset 0 0 0 1px hsl(var(--background) / 0.35), inset 0 0 60px hsl(var(--background) / 0.22), inset 0 0 160px hsl(var(--background) / 0.1); }
+.home-cinematic-duo:is([data-hover="to-no-one"],[data-press="to-no-one"]) > a:first-child::after,
+.home-cinematic-duo:is([data-hover="labs"],[data-press="labs"]) > a:last-child::after { opacity: 1; }
+.home-cinematic-duo[data-press] .home-cinematic-duo__panel::after, .home-cinematic-duo[data-press] .home-cinematic-duo__img { transition-duration: 0.25s; }
+.home-cinematic-duo:is([data-hover],[data-press]) .home-cinematic-duo__img { filter: brightness(0.82); }
+.home-cinematic-duo:is([data-hover="to-no-one"],[data-press="to-no-one"]) .home-cinematic-duo__img--to-no-one,
+.home-cinematic-duo:is([data-hover="labs"],[data-press="labs"]) .home-cinematic-duo__img--labs { filter: brightness(1.08); }
+@media (min-width: 768px) {
+  .home-cinematic-duo { transition: grid-template-columns 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .home-cinematic-duo > a { height: min(58svh, 46vw); min-height: 360px; }
+  .home-cinematic-duo[data-hover="to-no-one"] { grid-template-columns: 2fr 1fr; }
+  .home-cinematic-duo[data-hover="to-no-one"] > a:first-child, .home-cinematic-duo[data-hover="labs"] > a:last-child { z-index: 5; }
+  /* The bedroom is laid out for the widened two-thirds panel; the narrow third shows the figure on the bed. */
+  .home-cinematic-duo__img--to-no-one { right: auto; width: 66.667vw; max-width: none; object-position: 45% center; }
+  /* Glow, montage and scrim hang off the right edge at the full two-thirds width. */
+  .home-cinematic-labs__bg, .home-cinematic-labs__art { position: absolute; inset: 0 0 0 auto; width: 66.667vw; }
+  .home-cinematic-labs__bg { background-image: radial-gradient(ellipse 62% 85% at 68% 50%, hsl(var(--labs-glow) / 0.45), transparent 70%), linear-gradient(100deg, hsl(var(--ink-black)) 0%, hsl(var(--labs-night)) 55%, hsl(var(--labs-night)) 100%); }
+  .home-cinematic-labs__art { justify-content: flex-end; padding: 1.5rem 2rem 1.5rem 27vw; }
+  .home-cinematic-labs__scrim { background: linear-gradient(90deg, hsl(var(--ink-black) / 0.92) 0%, hsl(var(--ink-black) / 0.7) 55%, transparent 100%); opacity: 0; transition: opacity 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .home-cinematic-labs__copy { position: absolute; inset: 0 auto 0 0; display: flex; width: 27vw; flex-direction: column; justify-content: center; padding: 0 0.5rem 0 clamp(1.5rem, 3.4vw, 4rem); transform-origin: left center; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .home-cinematic-labs__title { font-size: clamp(2rem, 4.1vw, 4.5rem); line-height: 1; }
+  .home-cinematic-duo[data-hover="to-no-one"] .home-cinematic-labs__scrim { opacity: 1; }
+  .home-cinematic-duo[data-hover="to-no-one"] .home-cinematic-labs__copy { transform: scale(0.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-cinematic-duo, .home-cinematic-duo__img, .home-cinematic-duo__panel::after, .home-cinematic-labs__scrim, .home-cinematic-labs__copy { transition: none; }
+}
 /* 36vw keeps the policewoman and bike fully in frame on wide, short screens once zoomed out. */
 .home-cinematic-slideshow { height: max(60svh, 36vw); min-height: 400px; }
 /* After the letters land, the word grows modestly and eases to rest, centred in place. Font-size (not transform) keeps glyphs vector-sharp. */
@@ -2127,6 +2153,8 @@
   .home-cinematic-upper__to-no-one .home-cinematic-upper__art { left: auto; right: 0; width: 100vw; transform-origin: right center; }
   .home-cinematic-upper__img--to-no-one { right: -43vw; width: 135vw; object-position: right center; }
   .home-cinematic-upper__kaiju-copy { width: 83.3333333333vw; }
+  /* KAIJU alone spans the full width: the artwork fills it edge to edge. */
+  .home-cinematic-upper--solo .home-cinematic-upper__img--kaiju { left: 0; }
   .home-cinematic-upper[data-hover="kaiju"] > a:first-child .home-cinematic-upper__art { transform: scale(0.9881422925); }
   .home-cinematic-upper[data-hover="to-no-one"] { grid-template-columns: 1fr 2fr; }
   .home-cinematic-upper[data-hover="to-no-one"] > a:last-child .home-cinematic-upper__art { transform: scale(0.9881422925); }

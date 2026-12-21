@@ -176,3 +176,4 @@
 
 - [x] Replace the Writing page Hoax cover (640×960 page cover + 128×192 menu thumbnail) and Hoax background (native 1694×928) with new local WebP files, keeping behaviour unchanged.
 - [x] Homepage: add a "05 · NEW — KazukiLabs" banner with a local WebP montage beneath Circles / God of Lies, linking to KazukiLabs.
+- [x] Homepage: KAIJU now full width; To No One moved into a split band with KazukiLabs (To No One left third with new night-bedroom art, KazukiLabs right two-thirds, logo card removed from montage), hover mirrors Circles / God of Lies.
