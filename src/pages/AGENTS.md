@@ -19,3 +19,4 @@
 - The To No One flickbook sits between the Comics title page and God of Lies as a layer beneath the peel (not a numbered section): it plays only after the turn completes, forward input continues to God of Lies, back input returns to the title, and its supplied component file stays unmodified.
 - To No One plays once per Comics page mount; stepping back from God of Lies reopens it in its finished state.
 - Writing book blurbs share MagazineBlurb (tablet/desktop) and the phone magazine tone; per-book colours come from data-palette CSS variables, and longer blurbs use compact spacing so section heights and snap positions stay unchanged.
+- The Comics opening film is fetched whole into a local object URL before it is given to the video, so slow connections hold the poster then play once without stalling; a 20s cap falls back to plain streaming.

@@ -99,6 +99,7 @@ const Comics = () => {
   const [topSectionsLoaded, setTopSectionsLoaded] = useState(false);
   const [headerBottom, setHeaderBottom] = useState(0);
   const [openingVideoFailed, setOpeningVideoFailed] = useState(false);
+  const [openingVideoSrc, setOpeningVideoSrc] = useState<string | null>(null);
   // Tablet portrait ONLY (never phones, never anything wider than it is tall)
   const [isTabletPortraitStrip, setIsTabletPortraitStrip] = useState(false);
   // Landscape versions ONLY: hide the storyboard strips (parchment instead)
@@ -246,6 +247,43 @@ const Comics = () => {
     };
   }, []);
 
+
+  // Download the whole opening film before it starts, so a slow connection shows the still
+  // first frame and then one smooth play-through instead of stalling mid-animation.
+  useEffect(() => {
+    const probe = document.createElement('video');
+    const url = probe.canPlayType('video/webm; codecs="vp9"') ? comicsScriptsTitleVideoWebm : comicsScriptsTitleVideo;
+    const controller = new AbortController();
+    let objectUrl: string | null = null;
+    let settled = false;
+    const settle = (src: string) => {
+      if (settled) return;
+      settled = true;
+      setOpeningVideoSrc(src);
+    };
+    // Very slow connections fall back to ordinary streaming rather than waiting forever.
+    const fallback = window.setTimeout(() => { controller.abort(); settle(url); }, 20000);
+
+    fetch(url, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('opening film unavailable');
+        return response.blob();
+      })
+      .then((blob) => {
+        if (settled) return;
+        objectUrl = URL.createObjectURL(blob);
+        settle(objectUrl);
+      })
+      .catch(() => { if (!controller.signal.aborted) settle(url); })
+      .finally(() => window.clearTimeout(fallback));
+
+    return () => {
+      settled = true;
+      window.clearTimeout(fallback);
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, []);
 
   // Retry autoplay when the file is ready or the tab becomes visible.
   useEffect(() => {
@@ -1084,6 +1122,7 @@ const Comics = () => {
                   <video
                     ref={openingVideoRef}
                     className="block h-auto max-h-full w-full object-contain"
+                    src={openingVideoSrc ?? undefined}
                     poster={comicsScriptsTitleFirstFrame}
                     autoPlay
                     muted
@@ -1091,10 +1130,7 @@ const Comics = () => {
                     preload="auto"
                     onError={() => setOpeningVideoFailed(true)}
                     aria-label="Comics and Scripts opening film"
-                  >
-                    <source src={comicsScriptsTitleVideoWebm} type="video/webm" />
-                    <source src={comicsScriptsTitleVideo} type="video/mp4" />
-                  </video>
+                  />
                 )}
               </div>
 
