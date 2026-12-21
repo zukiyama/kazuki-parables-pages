@@ -222,8 +222,8 @@ const HomeCinematic = () => {
 
         <Link to="/kazukilabs" {...duoHandlers("labs")} className="home-cinematic-duo__panel home-cinematic-labs group relative flex min-w-0 flex-col overflow-hidden bg-ink-black md:block" aria-label="New: KazukiLabs">
           <div className="home-cinematic-labs__bg absolute inset-0" />
-          <div className="home-cinematic-labs__art relative order-1 flex min-w-0 items-center justify-center px-4 pb-6 pt-10">
-            <img src={labsMontage} alt="A montage of KazukiLabs projects: a desert adventure game, Another Day on PHOBOS, Ultra Ball and Timeline AV" loading="lazy" decoding="async" width={1600} height={1230} className="home-cinematic-duo__img home-cinematic-duo__img--labs block h-auto max-h-full w-full max-w-[34rem] object-contain md:w-auto md:max-w-full" />
+          <div className="home-cinematic-labs__art relative order-1 min-w-0">
+            <img src={labsMontage} alt="A montage of KazukiLabs projects: a desert adventure game, Another Day on PHOBOS, Ultra Ball and Timeline AV" loading="lazy" decoding="async" width={1530} height={1470} className="home-cinematic-duo__img home-cinematic-duo__img--labs block" />
           </div>
           <div className="home-cinematic-labs__scrim absolute inset-0 hidden md:block" />
           <div className="home-cinematic-labs__copy relative z-10 order-2 px-6 pb-14 pt-2">

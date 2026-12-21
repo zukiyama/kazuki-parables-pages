@@ -617,7 +617,7 @@
   /* Trim the drawing's fine top edge on phones while retaining the approved crop and bottom anchoring. */
   .home-cinematic-upper__img--to-no-one { top: -4%; height: 105%; }
 }
-.home-cinematic-upper__img--kaiju { inset: auto 0 0 auto; width: 100vw; max-width: none; height: 320%; }
+.home-cinematic-upper__img--kaiju { inset: auto -1.5vw 0 auto; width: 103vw; max-width: none; height: 320%; }
 .home-cinematic-pair > a { height: 58svh; min-height: 360px; }
 /* To No One (left third) and KazukiLabs (right two-thirds): the mirror of Circles / God of Lies.
    Both pictures are sized against the viewport, never the animated divider, so neither moves on hover. */
@@ -627,7 +627,10 @@
   --labs-coral: 352 62% 66%;
 }
 .home-cinematic-labs__bg { background-image: radial-gradient(ellipse 90% 55% at 50% 32%, hsl(var(--labs-glow) / 0.45), transparent 72%), linear-gradient(180deg, hsl(var(--labs-night)) 0%, hsl(var(--labs-night)) 60%, hsl(var(--ink-black)) 100%); }
-.home-cinematic-labs__new { color: hsl(var(--labs-coral)); }
+.home-cinematic-labs__new { color: hsl(var(--labs-coral)); font-size: 1.125rem; font-weight: 700; letter-spacing: 0.3em; }
+/* Montage is a close-up that bleeds off the band; its titles sit in the middle so cover-cropping never cuts them. */
+.home-cinematic-labs__art { aspect-ratio: 1.15; }
+.home-cinematic-duo__img--labs { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 65% 28%; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
 .home-cinematic-duo__to-no-one { height: 52.5svh; min-height: 300px; }
 .home-cinematic-duo__img { transition: filter 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
 .home-cinematic-duo__img--to-no-one { object-position: 30% center; }
@@ -649,7 +652,8 @@
   /* Glow, montage and scrim hang off the right edge at the full two-thirds width. */
   .home-cinematic-labs__bg, .home-cinematic-labs__art { position: absolute; inset: 0 0 0 auto; width: 66.667vw; }
   .home-cinematic-labs__bg { background-image: radial-gradient(ellipse 62% 85% at 68% 50%, hsl(var(--labs-glow) / 0.45), transparent 70%), linear-gradient(100deg, hsl(var(--ink-black)) 0%, hsl(var(--labs-night)) 55%, hsl(var(--labs-night)) 100%); }
-  .home-cinematic-labs__art { justify-content: flex-end; padding: 1.5rem 2rem 1.5rem 27vw; }
+  .home-cinematic-labs__art { display: flex; justify-content: flex-end; aspect-ratio: auto; padding: 0 0 0 27vw; }
+  .home-cinematic-duo__img--labs { max-width: calc(max(360px, min(58svh, 46vw)) * 1.2); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%); mask-image: linear-gradient(90deg, transparent 0%, #000 6%); }
   .home-cinematic-labs__scrim { background: linear-gradient(90deg, hsl(var(--ink-black) / 0.92) 0%, hsl(var(--ink-black) / 0.7) 55%, transparent 100%); opacity: 0; transition: opacity 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
   .home-cinematic-labs__copy { position: absolute; inset: 0 auto 0 0; display: flex; width: 27vw; flex-direction: column; justify-content: center; padding: 0 0.5rem 0 clamp(1.5rem, 3.4vw, 4rem); transform-origin: left center; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
   .home-cinematic-labs__title { font-size: clamp(2rem, 4.1vw, 4.5rem); line-height: 1; }
@@ -2154,7 +2158,9 @@
   .home-cinematic-upper__img--to-no-one { right: -43vw; width: 135vw; object-position: right center; }
   .home-cinematic-upper__kaiju-copy { width: 83.3333333333vw; }
   /* KAIJU alone spans the full width: the artwork fills it edge to edge. */
-  .home-cinematic-upper--solo .home-cinematic-upper__img--kaiju { left: 0; }
+  .home-cinematic-upper--solo .home-cinematic-upper__img--kaiju { left: -1.5vw; }
+  /* Centre origin cancels the panel's hover scale exactly, so the picture never slides sideways. */
+  .home-cinematic-upper--solo .home-cinematic-upper__kaiju .home-cinematic-upper__art { transform-origin: center; }
   .home-cinematic-upper[data-hover="kaiju"] > a:first-child .home-cinematic-upper__art { transform: scale(0.9881422925); }
   .home-cinematic-upper[data-hover="to-no-one"] { grid-template-columns: 1fr 2fr; }
   .home-cinematic-upper[data-hover="to-no-one"] > a:last-child .home-cinematic-upper__art { transform: scale(0.9881422925); }
