@@ -3,7 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { FloatingQuote } from '@/components/FloatingQuote';
 
 type Tone = 'kaiju' | 'frost' | 'dark' | 'zen' | 'magazine';
-type Palette = 'dusk' | 'outback' | 'summer' | 'noir' | 'moss';
+type Palette = 'kaiju' | 'dusk' | 'outback' | 'summer' | 'noir' | 'moss';
 
 interface PhoneBook {
   id: string;
@@ -121,7 +121,7 @@ function PhoneBookEntry({ book, onZoom }: { book: PhoneBook; onZoom: (book: Phon
 export function WritingPhoneBooks({ covers }: { covers: Record<string, string> }) {
   const [zoomed, setZoomed] = useState<PhoneBook | null>(null);
   const books: PhoneBook[] = [
-    { id: 'kaiju', title: 'KAIJU', cover: covers.kaiju, intro: 'Book One of the Parable Trilogy', tone: 'magazine', paragraphs: [
+    { id: 'kaiju', title: 'KAIJU', cover: covers.kaiju, intro: 'Book One of the Parable Trilogy', tone: 'magazine', palette: 'kaiju', paragraphs: [
       "When an object crashes from the sky in Osaka, Japan, and a bizarre figure steps from the wreckage, psychiatrist Shigemitsu is enlisted by the military to draw on what he remembers of a man he hasn't thought of in twenty years.",
       'Kenji and a group of misfits realise that they each share a secret, and begin to suspect the town is not all it seems.',
       'For Hinata Togawa, a seemingly minor disappearance leads to a trail of unexplained vanishings and deepening corruption.'

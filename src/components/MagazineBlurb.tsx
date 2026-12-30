@@ -1,7 +1,7 @@
 import React from 'react';
 
 /** Colour palettes tuned to each book's background; 'default' is AMYA's plain white. */
-export type BlurbPalette = 'default' | 'dusk' | 'outback' | 'summer' | 'noir' | 'moss';
+export type BlurbPalette = 'default' | 'kaiju' | 'dusk' | 'outback' | 'summer' | 'noir' | 'moss';
 
 interface MagazineBlurbProps {
   title: string;
@@ -14,8 +14,8 @@ interface MagazineBlurbProps {
   titleColor?: string;
   /** Non-default palettes tint the type and add a soft veil for bright, busy backgrounds. */
   variant?: BlurbPalette;
-  /** Title size override for long titles. */
-  titleSize?: 'default' | 'small';
+  /** Title size override for long or featured titles. */
+  titleSize?: 'default' | 'small' | 'large';
   /** Tighter paragraph spacing for longer blurbs, so their sections keep the page's existing height. */
   compact?: boolean;
 }
@@ -42,6 +42,8 @@ export const MagazineBlurb: React.FC<MagazineBlurbProps> = ({
   const titleMargin = compact ? 'mb-4' : 'mb-6';
   const titleClass = titleSize === 'small'
     ? (isWidescreen ? 'text-3xl' : 'text-4xl')
+    : titleSize === 'large'
+    ? (isWidescreen ? 'text-5xl' : 'text-6xl')
     : (isWidescreen ? 'text-4xl' : 'text-5xl');
   const slideClass = (index: number) => isVisible
     ? 'opacity-100 translate-x-0 blur-0'

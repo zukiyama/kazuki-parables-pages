@@ -1179,27 +1179,19 @@ const Writing = () => {
               </div>
               
               {/* Book One Title - Centered above both cover and blurb */}
-              {/* iPad desktop: less padding (mb-4), Widescreen: more padding (mb-24), iPad portrait mobile: more padding (sm:mb-10), reduce top margin on iPad portrait (sm:mt-[-8px]) */}
               <div 
-                className={`writing-kaiju-heading text-center max-sm:mb-10 sm:mb-10 sm:mt-[-4px] transition-all duration-1000 delay-300 ${
-                  !isWidescreen ? 'lg:mb-4' : ''
+                className={`text-center max-sm:mb-6 sm:mb-8 sm:mt-[-4px] transition-all duration-1000 delay-300 ${
+                  isWidescreen ? 'lg:mb-10' : 'lg:mb-6'
                 } ${
                   visibleSections.has('kaiju') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                 }`}
-                style={isWidescreen ? { marginBottom: '5rem' } : undefined}
               >
                 <span 
-                  className={`uppercase tracking-[0.3em] text-stone-300 block mb-4 max-sm:mb-2 ${isWidescreen ? 'text-base' : 'text-lg max-sm:text-base'}`}
+                  className={`uppercase tracking-[0.3em] text-stone-300 block ${isWidescreen ? 'text-base' : 'text-lg max-sm:text-base'}`}
                   style={{ fontFamily: 'Helvetica Neue, Arial, sans-serif', fontWeight: 400 }}
                 >
                   Book One of the Parable Trilogy
                 </span>
-                <h2 
-                  className={`font-light tracking-[0.15em] text-white ${isWidescreen ? 'text-6xl' : 'text-7xl max-sm:text-6xl'}`}
-                  style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
-                >
-                  KAIJU
-                </h2>
               </div>
               
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center lg:px-8">
@@ -1225,19 +1217,19 @@ const Writing = () => {
                   }`}
                 >
                   
-                  <div className="writing-kaiju-summary p-5 max-sm:p-4">
-                    <MagazineBlurb
-                      title=""
-                      compact
-                      paragraphs={[
-                        <>When an object crashes from the sky in <em>Osaka, Japan</em>, and a bizarre figure steps from the wreckage, psychiatrist <em>Shigemitsu</em> is enlisted by the military to draw on what he remembers of a man he hasn't thought of in twenty years.</>,
-                        <>For <em>Kenji</em>, new to nearby <em>Nakamura</em>, all that matters is not being the only kid sitting alone in class. He soon finds himself friends with <em>Masako</em>, <em>Kubo</em> and a group of misfits, who realise that they each share a secret, and begin to suspect the town is not all it seems.</>,
-                        <><em>Hinata Togawa</em>, a policewoman relegated to a dead-end posting at a remote local station, is resigned to an uneventful career. But when a seemingly minor disappearance leads to a trail of unexplained vanishings and deepening corruption, she is forced to confront something far closer to home — and far more dangerous — than she ever imagined.</>
-                      ]}
-                      isVisible={visibleSections.has('kaiju')}
-                      isWidescreen={isWidescreen}
-                    />
-                  </div>
+                  <MagazineBlurb
+                    title="KAIJU"
+                    variant="kaiju"
+                    titleSize="large"
+                    compact
+                    paragraphs={[
+                      <>When an object crashes from the sky in <em>Osaka, Japan</em>, and a bizarre figure steps from the wreckage, psychiatrist <em>Shigemitsu</em> is enlisted by the military to draw on what he remembers of a man he hasn't thought of in twenty years.</>,
+                      <>For <em>Kenji</em>, new to nearby <em>Nakamura</em>, all that matters is not being the only kid sitting alone in class. He soon finds himself friends with <em>Masako</em>, <em>Kubo</em> and a group of misfits, who realise that they each share a secret, and begin to suspect the town is not all it seems.</>,
+                      <><em>Hinata Togawa</em>, a policewoman relegated to a dead-end posting at a remote local station, is resigned to an uneventful career. But when a seemingly minor disappearance leads to a trail of unexplained vanishings and deepening corruption, she is forced to confront something far closer to home — and far more dangerous — than she ever imagined.</>
+                    ]}
+                    isVisible={visibleSections.has('kaiju')}
+                    isWidescreen={isWidescreen}
+                  />
                 </div>
               </div>
               {/* iPad desktop: significantly less top margin (lg:mt-2), mobile phone: less top margin (max-sm:mt-10) */}
