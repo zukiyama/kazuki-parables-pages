@@ -1071,7 +1071,7 @@ const Comics = () => {
               )}
 
 
-              <div className="relative flex min-h-0 items-center justify-center overflow-hidden bg-black">
+              <div className="relative flex min-h-0 items-center justify-center overflow-hidden bg-canvas-base">
                 {openingVideoFailed ? (
                   <img
                     src={comicsScriptsTitleFinalFrame}
