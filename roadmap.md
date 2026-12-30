@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Balance God of Lies illustrations/copy on widescreen only; browser isolation checks confirmed unchanged touch-tablet, phone and portrait styling.
+- [x] Try KAIJU magazine typography and integrated Book One heading across Writing layouts; wording and scrolling code preserved, complete copy/overflow checked on desktop, tablet and phone. 30 regression tests pass; build OK.
+
 - [x] Replace To No One with the supplied watercolour animation and local WebP atlas; approved 1.3× playback speed, paper colour, title/copy timings and navigation preserved. Desktop/tablet/phone playback, onward navigation and finished-state return verified; 18 tests pass and build OK.
 
 - [x] Replace Comet Cup with the uploaded Ultra Ball HTML build; local fonts, existing save keys and validated in-game Quit retained. Desktop/tablet-sized and phone team creation, packs, live friendly match, saved-team relaunch and Quit verified; eight cabinet tests pass. Optional worldwide place lookup still requires internet.

@@ -50,7 +50,7 @@ export const MagazineBlurb: React.FC<MagazineBlurbProps> = ({
   return (
     <div className={tinted ? 'relative tinted-blurb' : 'relative'} data-palette={tinted ? variant : undefined} data-visible={isVisible}>
       {/* Title */}
-      <h2 
+      {title && <h2
         className={`font-playfair font-bold ${titleMargin} transition-all duration-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
         } ${titleClass}`}
@@ -60,7 +60,7 @@ export const MagazineBlurb: React.FC<MagazineBlurbProps> = ({
         }}
       >
         {title}
-      </h2>
+      </h2>}
 
       {/* Content container with left accent border */}
       <div 

@@ -2473,3 +2473,18 @@
 .ya-info { text-align: left; }
 .ya-info .ya-summary { font-family: 'Merriweather', Georgia, serif; border-left: 2px solid hsl(48 90% 70% / 0.45); padding-left: 1rem; }
 .ya-info h3 { font-family: 'Playfair Display', Georgia, serif; }
+
+/* Trial KAIJU magazine typography: retain section, cover and scroll geometry. */
+.writing-kaiju-heading > span { font-family: 'Merriweather', Georgia, serif !important; text-transform: none; letter-spacing: 0.04em; font-style: italic; color: hsl(var(--comics-paper) / 0.85); }
+.writing-kaiju-heading > h2 { font-weight: 700; letter-spacing: 0.04em; font-size: 5rem; line-height: 1; }
+.writing-kaiju-summary .border-l-2 { border-left-color: hsl(var(--comics-paper) / 0.5); }
+.writing-phone-book[data-section="kaiju"] .writing-phone-book__intro { font-style: italic; letter-spacing: 0.02em; }
+.writing-phone-book[data-section="kaiju"] .writing-phone-book__header h2 { font-size: calc(3.7rem * var(--fit)); letter-spacing: 0.02em; }
+/* Same pointer-only desktop boundary as the existing Comics widescreen presentation. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (orientation: landscape) {
+  .comics-story-slide .god-of-lies-gallery__row { width: 82%; }
+  .comics-story-slide .god-of-lies-gallery > .comics-hill-blurb { max-width: 48rem; }
+  .comics-story-slide .comics-story-title { font-size: clamp(2.5rem, 3vw, 3rem); }
+  .comics-story-slide .comics-story-description,
+  .comics-story-slide .comics-story-teaser { font-size: clamp(1rem, 1.45vw, 1.25rem); line-height: 1.5; }
+}
