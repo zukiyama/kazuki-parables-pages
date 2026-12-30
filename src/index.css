@@ -80,9 +80,6 @@
     --writing-moss-glow: 78 34% 74%;      /* HOW: pale celadon over mossy temple green */
     --writing-moss-text: 60 24% 92%;
     --writing-moss-veil: 90 28% 7%;
-    --writing-kaiju-glow: 36 32% 92%;     /* KAIJU: warm paper over 1979 Osaka school montage */
-    --writing-kaiju-text: 38 28% 94%;
-    --writing-kaiju-veil: 20 18% 7%;
     --phobos-title: 8 57% 43%;
 
     /* Typography scale for literary feel */
@@ -2296,10 +2293,9 @@
 [data-palette="summer"] { --blurb-accent: var(--writing-summer-glow); --blurb-text: var(--writing-summer-text); --blurb-veil: var(--writing-summer-veil); }
 [data-palette="noir"] { --blurb-accent: var(--writing-noir-glow); --blurb-text: var(--writing-noir-text); --blurb-veil: var(--writing-noir-veil); }
 [data-palette="moss"] { --blurb-accent: var(--writing-moss-glow); --blurb-text: var(--writing-moss-text); --blurb-veil: var(--writing-moss-veil); }
-[data-palette="kaiju"] { --blurb-accent: var(--writing-kaiju-glow); --blurb-text: var(--writing-kaiju-text); --blurb-veil: var(--writing-kaiju-veil); }
 .writing-phone-book__header h2[data-palette] { color: hsl(var(--blurb-accent)); text-shadow: 0 2px 18px hsl(var(--blurb-veil) / 0.7); }
 .writing-phone-book__summary[data-palette] { isolation: isolate; border-left-color: hsl(var(--blurb-accent) / 0.55); color: hsl(var(--blurb-text) / 0.94); text-shadow: 0 1px 10px hsl(var(--blurb-veil) / 0.6); }
-.writing-phone-book__summary[data-palette]::before { content: ''; position: absolute; inset: -1.5rem -1.25rem -1.5rem -1.5rem; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 45% 50%, hsl(var(--blurb-veil) / 0.62) 0%, hsl(var(--blurb-veil) / 0.42) 55%, transparent 80%); }
+.writing-phone-book__summary[data-palette]::before { content: ''; position: absolute; inset: -2.25rem -1.25rem; z-index: -1; pointer-events: none; background: radial-gradient(closest-side ellipse at 50% 50%, hsl(var(--blurb-veil) / 0.64) 0%, hsl(var(--blurb-veil) / 0.54) 34%, hsl(var(--blurb-veil) / 0.36) 56%, hsl(var(--blurb-veil) / 0.17) 74%, hsl(var(--blurb-veil) / 0.05) 88%, hsl(var(--blurb-veil) / 0) 100%); }
 .writing-phone-book__summary[data-palette] .writing-phone-book__tagline { margin-top: calc(0.9rem * var(--fit)); color: hsl(var(--blurb-accent) / 0.9); }
 .writing-phone-book__summary[data-palette] .writing-phone-magazine__line { background: linear-gradient(90deg, hsl(var(--blurb-accent) / 0.45), hsl(var(--blurb-accent) / 0.12), transparent); }
 .writing-phone-magazine__quote { font-style: italic; color: hsl(var(--blurb-accent, var(--comics-paper)) / 0.92); }
@@ -2464,7 +2460,7 @@
 
 /* Tinted desktop/tablet blurbs (The Market, HOAX, STATES OF MOTION, VICE VERSA): AMYA's magazine layout in each book's palette, over a feathered veil for easy reading. */
 .tinted-blurb { isolation: isolate; }
-.tinted-blurb::before { content: ''; position: absolute; inset: -3rem -3.5rem; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 45% 50%, hsl(var(--blurb-veil) / 0.66) 0%, hsl(var(--blurb-veil) / 0.46) 50%, transparent 76%); opacity: 0; transition: opacity 900ms ease 200ms; }
+.tinted-blurb::before { content: ''; position: absolute; inset: -5rem -4.5rem; z-index: -1; pointer-events: none; background: radial-gradient(closest-side ellipse at 50% 50%, hsl(var(--blurb-veil) / 0.68) 0%, hsl(var(--blurb-veil) / 0.60) 32%, hsl(var(--blurb-veil) / 0.44) 52%, hsl(var(--blurb-veil) / 0.24) 68%, hsl(var(--blurb-veil) / 0.09) 82%, hsl(var(--blurb-veil) / 0.02) 92%, hsl(var(--blurb-veil) / 0) 100%); opacity: 0; transition: opacity 900ms ease 200ms; }
 .tinted-blurb[data-visible="true"]::before { opacity: 1; }
 .tinted-blurb h2 { color: hsl(var(--blurb-accent)); letter-spacing: 0.01em; text-shadow: 0 2px 22px hsl(var(--blurb-veil) / 0.75); }
 .tinted-blurb__body { border-left-color: hsl(var(--blurb-accent) / 0.55); }

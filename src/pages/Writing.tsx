@@ -1179,19 +1179,27 @@ const Writing = () => {
               </div>
               
               {/* Book One Title - Centered above both cover and blurb */}
+              {/* iPad desktop: less padding (mb-4), Widescreen: more padding (mb-24), iPad portrait mobile: more padding (sm:mb-10), reduce top margin on iPad portrait (sm:mt-[-8px]) */}
               <div 
-                className={`text-center max-sm:mb-6 sm:mb-8 sm:mt-[-4px] transition-all duration-1000 delay-300 ${
-                  isWidescreen ? 'lg:mb-10' : 'lg:mb-6'
+                className={`text-center max-sm:mb-10 sm:mb-10 sm:mt-[-4px] transition-all duration-1000 delay-300 ${
+                  !isWidescreen ? 'lg:mb-4' : ''
                 } ${
                   visibleSections.has('kaiju') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                 }`}
+                style={isWidescreen ? { marginBottom: '5rem' } : undefined}
               >
                 <span 
-                  className={`uppercase tracking-[0.3em] text-stone-300 block ${isWidescreen ? 'text-base' : 'text-lg max-sm:text-base'}`}
+                  className={`uppercase tracking-[0.3em] text-stone-300 block mb-4 max-sm:mb-2 ${isWidescreen ? 'text-base' : 'text-lg max-sm:text-base'}`}
                   style={{ fontFamily: 'Helvetica Neue, Arial, sans-serif', fontWeight: 400 }}
                 >
                   Book One of the Parable Trilogy
                 </span>
+                <h2 
+                  className={`font-light tracking-[0.15em] text-white ${isWidescreen ? 'text-6xl' : 'text-7xl max-sm:text-6xl'}`}
+                  style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
+                >
+                  KAIJU
+                </h2>
               </div>
               
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center lg:px-8">
@@ -1217,19 +1225,56 @@ const Writing = () => {
                   }`}
                 >
                   
-                  <MagazineBlurb
-                    title="KAIJU"
-                    variant="kaiju"
-                    titleSize="large"
-                    compact
-                    paragraphs={[
-                      <>When an object crashes from the sky in <em>Osaka, Japan</em>, and a bizarre figure steps from the wreckage, psychiatrist <em>Shigemitsu</em> is enlisted by the military to draw on what he remembers of a man he hasn't thought of in twenty years.</>,
-                      <>For <em>Kenji</em>, new to nearby <em>Nakamura</em>, all that matters is not being the only kid sitting alone in class. He soon finds himself friends with <em>Masako</em>, <em>Kubo</em> and a group of misfits, who realise that they each share a secret, and begin to suspect the town is not all it seems.</>,
-                      <><em>Hinata Togawa</em>, a policewoman relegated to a dead-end posting at a remote local station, is resigned to an uneventful career. But when a seemingly minor disappearance leads to a trail of unexplained vanishings and deepening corruption, she is forced to confront something far closer to home — and far more dangerous — than she ever imagined.</>
-                    ]}
-                    isVisible={visibleSections.has('kaiju')}
-                    isWidescreen={isWidescreen}
-                  />
+                  {/* Magazine-style article - wrapper for frost effect */}
+                  <div className="relative rounded-lg">
+                    {/* Frost layer - NOT transformed, covers the panel */}
+                    <div 
+                      className="absolute inset-0 rounded-lg border border-white/10"
+                      style={{ 
+                        backdropFilter: 'blur(12px)', 
+                        WebkitBackdropFilter: 'blur(12px)',
+                        backgroundColor: 'rgba(0, 0, 0, 0.4)'
+                      }}
+                    ></div>
+                    
+                    {/* Content layer - above the frost */}
+                    <div className="relative z-10 p-5 max-sm:p-4">
+                      {/* Simple horizontal rule - magazine style */}
+                      <div className="flex justify-center mb-4">
+                        <div className="w-12 h-px bg-white/30"></div>
+                      </div>
+                      
+                      {/* Article body - elegant magazine typesetting */}
+                      <div className="space-y-3 max-sm:space-y-2">
+                        <p 
+                          className={`leading-relaxed text-white/90 ${isWidescreen ? 'text-base' : 'text-lg max-sm:text-sm'}`}
+                          style={{ fontFamily: 'Georgia, serif', textAlign: 'justify', hyphens: 'auto', WebkitHyphens: 'auto' }}
+                        >
+                          <span 
+                            className="float-left text-5xl max-sm:text-4xl mr-2 pr-0.5"
+                            style={{ fontFamily: 'Baskerville, "Libre Baskerville", Georgia, serif', fontWeight: 400, color: 'rgb(180, 130, 130)', lineHeight: '0.85', marginTop: '0.05em' }}
+                          >W</span>hen an object crashes from the sky in <span className="italic text-white/80">Osaka, Japan</span>, and a bizarre figure steps from the wreckage, psychiatrist <span className="italic">Shigemitsu</span> is enlisted by the military to draw on what he remembers of a man he hasn't thought of in twenty years.
+                        </p>
+                        <p 
+                          className={`leading-relaxed text-white/90 ${isWidescreen ? 'text-base' : 'text-lg max-sm:text-sm'}`}
+                          style={{ fontFamily: 'Georgia, serif', textAlign: 'justify', hyphens: 'auto', WebkitHyphens: 'auto' }}
+                        >
+                          For <span className="italic">Kenji</span>, new to nearby <span className="italic text-white/80">Nakamura</span>, all that matters is not being the only kid sitting alone in class. He soon finds himself friends with <span className="italic">Masako</span>, <span className="italic">Kubo</span> and a group of misfits, who realise that they each share a secret, and begin to suspect the town is not all it seems.
+                        </p>
+                        <p 
+                          className={`leading-relaxed text-white/90 ${isWidescreen ? 'text-base' : 'text-lg max-sm:text-sm'}`}
+                          style={{ fontFamily: 'Georgia, serif', textAlign: 'justify', hyphens: 'auto', WebkitHyphens: 'auto' }}
+                        >
+                          <span className="italic">Hinata Togawa</span>, a policewoman relegated to a dead-end posting at a remote local station, is resigned to an uneventful career. But when a seemingly minor disappearance leads to a trail of unexplained vanishings and deepening corruption, she is forced to confront something far closer to home — and far more dangerous — than she ever imagined.
+                        </p>
+                      </div>
+                      
+                      {/* Simple horizontal rule - magazine style */}
+                      <div className="flex justify-center mt-4">
+                        <div className="w-12 h-px bg-white/30"></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
               {/* iPad desktop: significantly less top margin (lg:mt-2), mobile phone: less top margin (max-sm:mt-10) */}
