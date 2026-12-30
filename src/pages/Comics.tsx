@@ -1033,7 +1033,7 @@ const Comics = () => {
             {/* SECTION 0: OPENING FILM */}
             <section 
               ref={openingSectionRef}
-              className="absolute inset-x-0 bottom-0 grid grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)] overflow-hidden bg-canvas-base"
+              className="comics-opening-stage absolute inset-x-0 bottom-0 grid grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)] overflow-hidden bg-canvas-base"
               style={{ 
                 top: headerBottom,
                 opacity: titleOpacity,
@@ -1043,7 +1043,7 @@ const Comics = () => {
               }}
             >
               {isTabletPortraitStrip ? (
-                <div className="comics-strip-frame comics-strip-frame--top relative h-full min-h-0 w-full overflow-hidden">
+                <div className="comics-opening-stage__border comics-strip-frame comics-strip-frame--top relative h-full min-h-0 w-full overflow-hidden">
                   <img
                     src={comicsStoryboardStrip}
                     alt=""
@@ -1056,13 +1056,13 @@ const Comics = () => {
                   />
                 </div>
               ) : isLandscapeStripHidden ? (
-                <div className="h-full min-h-0 w-full bg-canvas-base" aria-hidden="true" />
+                <div className="comics-opening-stage__border h-full min-h-0 w-full bg-canvas-base" aria-hidden="true" />
               ) : (
                 <img
                   src={comicsStoryboardStrip}
                   alt=""
                   aria-hidden="true"
-                  className="h-full min-h-0 w-full object-cover object-center"
+                  className="comics-opening-stage__border h-full min-h-0 w-full object-cover object-center"
                   width={1920}
                   height={512}
                   loading="eager"
@@ -1071,19 +1071,19 @@ const Comics = () => {
               )}
 
 
-              <div className="relative flex min-h-0 items-center justify-center overflow-hidden bg-canvas-base">
+              <div className="comics-opening-stage__frame relative flex min-h-0 items-center justify-center overflow-hidden bg-canvas-base">
                 {openingVideoFailed ? (
                   <img
                     src={comicsScriptsTitleFinalFrame}
                     alt="Comics and Scripts"
-                    className="block h-auto max-h-full w-full object-contain"
-                    width={1976}
-                    height={946}
+                    className="comics-opening-stage__media block"
+                    width={2516}
+                    height={1080}
                   />
                 ) : (
                   <video
                     ref={openingVideoRef}
-                    className="block h-auto max-h-full w-full object-contain"
+                    className="comics-opening-stage__media block"
                     poster={comicsScriptsTitleFirstFrame}
                     autoPlay
                     muted
@@ -1099,7 +1099,7 @@ const Comics = () => {
               </div>
 
               {isTabletPortraitStrip ? (
-                <div className="comics-strip-frame comics-strip-frame--bottom relative h-full min-h-0 w-full overflow-hidden">
+                <div className="comics-opening-stage__border comics-strip-frame comics-strip-frame--bottom relative h-full min-h-0 w-full overflow-hidden">
                   <img
                     src={comicsStoryboardStrip}
                     alt=""
@@ -1112,13 +1112,13 @@ const Comics = () => {
                   />
                 </div>
               ) : isLandscapeStripHidden ? (
-                <div className="h-full min-h-0 w-full bg-canvas-base" aria-hidden="true" />
+                <div className="comics-opening-stage__border h-full min-h-0 w-full bg-canvas-base" aria-hidden="true" />
               ) : (
                 <img
                   src={comicsStoryboardStrip}
                   alt=""
                   aria-hidden="true"
-                  className="h-full min-h-0 w-full rotate-180 object-cover object-center"
+                  className="comics-opening-stage__border h-full min-h-0 w-full rotate-180 object-cover object-center"
                   width={1920}
                   height={368}
                   loading="eager"

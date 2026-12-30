@@ -2060,12 +2060,18 @@
   .comics-page-peel-cue--wide { display: block; height: auto; }
   .comics-page-peel-cue--wide-text { right: 136px; bottom: 12px; width: 253px; }
   .comics-page-peel-cue--wide-arrow { right: 72px; bottom: 26px; width: 60px; }
+  .comics-opening-stage { grid-template-rows: minmax(0, 1fr); }
+  .comics-opening-stage__border { display: none; }
+  .comics-opening-stage__frame { aspect-ratio: auto; height: 100%; width: 100%; }
+  .comics-opening-stage__media { width: 100%; height: 100%; object-fit: cover; object-position: 50% center; }
   /* Keep the scrollbar's space reserved so dialog scroll-locks never shift the page sideways. */
   html:has(body[data-scroll-locked]) { overflow-y: scroll; }
   body[data-scroll-locked] { margin-right: 0 !important; }
 }
 @media not ((min-width: 1024px) and (hover: hover) and (pointer: fine)) {
   .comics-page-peel-cue--wide { display: none; }
+  .comics-opening-stage__frame { aspect-ratio: 1976 / 946; width: 100%; max-height: 100%; }
+  .comics-opening-stage__media { width: 100%; height: 100%; object-fit: cover; object-position: 84% center; }
 }
 .comics-shelf-slide { background: hsl(var(--comics-paper)); color: hsl(var(--ink-black)); display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(1.5rem, 0.6fr) auto minmax(0, 1fr); justify-items: center; padding: 2rem 10%; }
 .comics-shelf-slide__background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.65; pointer-events: none; }
