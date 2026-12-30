@@ -2469,6 +2469,9 @@
 .tinted-blurb__body .tinted-blurb__tagline { color: hsl(var(--blurb-accent) / 0.88); }
 .tinted-blurb__line { background: linear-gradient(90deg, hsl(var(--blurb-accent) / 0.45), hsl(var(--blurb-accent) / 0.12), transparent); }
 
+/* HOAX sits over open sky: its veil lifts away above the title instead of spreading across the clouds. */
+.tinted-blurb[data-palette="outback"]::before { inset: -5rem -7rem -8rem -7rem; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.26) 20%, rgba(0,0,0,0.60) 40%, #000 60%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.26) 20%, rgba(0,0,0,0.60) 40%, #000 60%); }
+
 /* Young Adult slideshow copy: left-aligned with a soft accent rule, echoing the page's magazine blurbs. */
 .ya-info { text-align: left; }
 .ya-info .ya-summary { font-family: 'Merriweather', Georgia, serif; border-left: 2px solid hsl(48 90% 70% / 0.45); padding-left: 1rem; }
