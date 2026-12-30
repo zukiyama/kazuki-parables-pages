@@ -1404,8 +1404,8 @@ function drawWorld() {
   { const bx = W * .5 + Math.cos(t * .23) * 90 - cam.cx * .05 % 50, by = hz - 120 + Math.sin(t * .46) * 14, f = Math.sin(t * 5) > 0 ? 1 : 0; g.fillStyle = css(mixc(pal.shadow, pal.skyM, .3)); g.fillRect(bx - 2, by - f, 2, 1); g.fillRect(bx, by, 1, 1); g.fillRect(bx + 1, by - f, 2, 1); }
   // far layers, each hazed toward the horizon colour
   const layer = (fn, f, off, top, body, shade) => {
-    const cx = cam.cx * f - vw / 2; c.fillStyle = body;
-    for (let X = 0; X < W; X++) { const h = fn(X + cx), y = Math.round(hz - off - h); c.fillStyle = body; c.fillRect(X, y, 1, H - y); if (top) { c.fillStyle = top; c.fillRect(X, y, 1, 1 + (hash(Math.floor(X + cx)) > .7 ? 1 : 0)); } if (shade) { const s = fn(X + cx + 1) - fn(X + cx - 1); if (s > .12) { c.fillStyle = shade; c.fillRect(X, y, 1, H - y); } } }
+    const cx = cam.cx * f - vw / 2; g.fillStyle = body;
+    for (let X = 0; X < W; X++) { const h = fn(X + cx), y = Math.round(hz - off - h); g.fillStyle = body; g.fillRect(X, y, 1, H - y); if (top) { g.fillStyle = top; g.fillRect(X, y, 1, 1 + (hash(Math.floor(X + cx)) > .7 ? 1 : 0)); } if (shade) { const s = fn(X + cx + 1) - fn(X + cx - 1); if (s > .12) { g.fillStyle = shade; g.fillRect(X, y, 1, H - y); } } }
   };
   layer(mesaFar, .08, 4, css(mixc(pal.mesaF, pal.sun, .25)), css(mixc(pal.mesaF, pal.haze, .45)));
   layer(mesaMid, .18, -2, css(mixc(pal.mesaM, pal.sun, .3)), css(mixc(pal.mesaM, pal.haze, .28)));
@@ -2182,8 +2182,8 @@ function drawDrive(c, W, H, hz) {
     const mg = ch ? ch.merge : 0, bx = ch ? ch.x - ix : 0, by = ch ? (gndD(ch.x) > 1000 ? 204 : gndD(ch.x)) - ch.r + 2 - iy : 0;
     for (let i = 0; i < 9; i++) { const base = (((i * 151 - cam.cx * .3) % (W + 80)) + W + 80) % (W + 80) - 40, x0 = lerp(base, W * .14 + (i % 3) * 9, gth), r0 = (3 + i % 3) * (1 + gth * (1.6 + i * .14)), y0 = hz - 16 - Math.abs(Math.sin(t * (1.2 + i * .13) + i)) * (10 + (i % 3) * 7) * (1 - gth * .6) - r0;
       const m = clamp(mg * 1.5 - i * .055, 0, 1), e = m * m * (3 - 2 * m), orb = (1 - e) * 0 + Math.sin(e * PI) * (14 + i * 3), an = t * 2 + i * .7, x = lerp(x0, bx + Math.cos(an) * orb, e), y = lerp(y0, by + Math.sin(an) * orb * .7 - Math.sin(e * PI) * 26, e), r = lerp(r0, Math.max(2, (ch ? ch.r : 0) * .5), e) * (1 - sstep(.8, 1, m));
-      if (r > .6) disc(c, x, y, r, mixc(mixc(PASTEL[i % 5], pal.haze, .25 * (1 - gth)), BALLC, e), 0); } }
-  const cityOn = cam.cx + W > D.CITY[0] - 500 && cam.cx - W < D.CITY[1] + 500, farOn = cam.cx > D.CITY[0] - 4200 && cam.cx < D.CITY[1] + 4200; if (farOn) cityFar(c, W, H, hz);
+      if (r > .6) disc(Rn.bg, x, y, r, mixc(mixc(PASTEL[i % 5], pal.haze, .25 * (1 - gth)), BALLC, e), 0); } }
+  const cityOn = cam.cx + W > D.CITY[0] - 500 && cam.cx - W < D.CITY[1] + 500, farOn = cam.cx > D.CITY[0] - 4200 && cam.cx < D.CITY[1] + 4200; if (farOn) cityFar(Rn.bg, W, H, hz);
   c.setTransform(1, 0, 0, 1, -ix, -iy); const x0 = Math.max(1, ix - 2), x1 = Math.min(D.W - 1, ix + W + 2);
   if (cityOn) { cityBack(c, x0, x1); stadDress(c, x0, x1); }
   const sd = css(mixc(pal.stoneD, pal.mesaM, .3)), sm = css(mixc(pal.stoneM, pal.mesaM, .3)), sl = css(mixc(pal.stoneL, pal.sun, .15));
@@ -2590,13 +2590,14 @@ function* hatchScript() {
 const dpc = (col, y, k = .8) => css(mixc(col, 0x0c1c30, clamp(y / 640, 0, 1) * k));
 function drawDeep(c, W, H) {
   const cam = G.cam, ix = cam.ix, iy = cam.iy, t = DP.t, car = D.car, top = -iy;      // top: the screen row of the surface
+  c.clearRect(0, 0, BW, BH); Rn.split = true; const g = Rn.bg; g.clearRect(0, 0, BW, BH);      // water and far pillars are never nudged by sub-pixel scroll
   if (top > 0) {      // the gap above is painted once, whole, and moved as one piece with the water under it
-    if (!Rn.gapC) { Rn.gapC = document.createElement('canvas'); Rn.gapC.width = 720; Rn.gapC.height = 190; Rn.gapX = Rn.gapC.getContext('2d'); } gapBackdrop(Rn.gapX, 720, 190, 184, FL.t, FL.dist); c.fillStyle = '#5a4450'; c.fillRect(0, 0, W, top + 6); c.drawImage(Rn.gapC, -ix, top - 176); }
-  if (720 - ix < W && top > 0) { for (let x = 720 - ix; x < W; x += 128) tileV(c, Rn.rockT, 0, 128, x, 0, top + 6, FL.dist + iy + 176); c.fillStyle = 'rgba(30,20,40,.25)'; c.fillRect(720 - ix, 0, W, top + 6); }
+    if (!Rn.gapC) { Rn.gapC = document.createElement('canvas'); Rn.gapC.width = 720; Rn.gapC.height = 190; Rn.gapX = Rn.gapC.getContext('2d'); } gapBackdrop(Rn.gapX, 720, 190, 184, FL.t, FL.dist); c.fillStyle = '#5a4450'; c.fillRect(0, 0, W, top); c.save(); c.beginPath(); c.rect(0, 0, W, top); c.clip(); c.drawImage(Rn.gapC, -ix, top - 176); c.restore(); }
+  if (720 - ix < W && top > 0) { for (let x = 720 - ix; x < W; x += 128) tileV(c, Rn.rockT, 0, 128, x, 0, top, FL.dist + iy + 176); c.fillStyle = 'rgba(30,20,40,.25)'; c.fillRect(720 - ix, 0, W, top); }
   // the water itself: teal where the light gets in, ink where it does not
-  for (let y = Math.max(0, top); y < H; y += 2) { const dp = iy + y; c.fillStyle = css(mixc(mixc(0x58bcc4, 0x1c5a80, clamp(dp / 240, 0, 1)), 0x071428, clamp((dp - 160) / 460 + (BAYER[((y >> 1) & 3) * 4 + ((y >> 3) & 3)] / 16 - .5) * .07, 0, 1))); c.fillRect(0, y, W, 2); }
+  for (let y = Math.max(0, top) - ((iy + Math.max(0, top)) & 1); y < H; y += 2) { const dp = iy + y; g.fillStyle = css(mixc(mixc(0x58bcc4, 0x1c5a80, clamp(dp / 240, 0, 1)), 0x071428, clamp((dp - 160) / 460 + (BAYER[((dp >> 1) & 3) * 4 + ((dp >> 3) & 3)] / 16 - .5) * .07, 0, 1))); g.fillRect(0, y, W, 2); }
   // far off, the lake's own geography: pillars and arches, paler than the water in front of them
-  for (let i = 0; i < 14; i++) { const wx = 60 + i * 96, sx = Math.round((wx - cam.cx) * .5 + W / 2), bh = 120 + hash(i * 3.3) * 260, by = Math.round((640 - cam.top) * .6 + H * .4); if (sx < -60 || sx > W + 60) continue; const w = 16 + (hash(i * 5.1) * 30 | 0); c.fillStyle = 'rgba(46,104,128,.16)'; for (let y = 0; y < bh; y += 4) { const yy = by - bh + y; if (yy < Math.max(0, top + 8)) continue; const ww = w + Math.round(6 * Math.sin(y * .05 + i) + y * .06); c.fillRect(sx - ww / 2, yy, ww, 4); } if (i % 3 === 0 && by - bh > top + 8) c.fillRect(sx, by - bh, 54, 14); }
+  for (let i = 0; i < 14; i++) { const wx = 60 + i * 96, sx = Math.round((wx - cam.cx) * .5 + W / 2), bh = 120 + hash(i * 3.3) * 260, by = Math.round((640 - cam.top) * .6 + H * .4 + cam.fyy); if (sx < -60 || sx > W + 60) continue; const w = 16 + (hash(i * 5.1) * 30 | 0); g.fillStyle = 'rgba(46,104,128,.16)'; for (let y = 0; y < bh; y += 4) { const yy = by - bh + y; if (yy < Math.max(0, top + 8)) continue; const ww = w + Math.round(6 * Math.sin(y * .05 + i) + y * .06); g.fillRect(sx - ww / 2, yy, ww, 4); } if (i % 3 === 0 && by - bh > top + 8) g.fillRect(sx, by - bh, 54, 14); }
   // light coming down through the gap in slow slanted bars
   for (let i = 0; i < 11; i++) { const wx = 100 + ((i * 53 + t * 5) % 280), al = .05 + .03 * Math.sin(t * .8 + i * 2); for (let y = Math.max(0, top); y < Math.min(H, 330 - iy); y += 3) { const dp = iy + y; c.fillStyle = `rgba(214,250,240,${al * (1 - dp / 330)})`; c.fillRect(Math.round(wx + dp * .32 - ix), y, 10 + (i % 3) * 9 + dp * .05, 3); } }
   c.setTransform(1, 0, 0, 1, -ix, -iy); const x0 = Math.max(0, ix - 2), x1 = Math.min(1100, ix + W + 2);
